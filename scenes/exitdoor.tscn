@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cb5dm7pi7ds2v"]
+
+[ext_resource type="Script" uid="uid://bdpuioo83yxka" path="res://scripts/ExitDoor.gd" id="1_rwdud"]
+[ext_resource type="Texture2D" uid="uid://cjm357o0euw6m" path="res://assets/tileset/prison-tileset-pixel-art-assets/4 Animated objects/Door1.png" id="2_so3ng"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e73ja"]
+atlas = ExtResource("2_so3ng")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_108gv"]
+atlas = ExtResource("2_so3ng")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qm8jg"]
+atlas = ExtResource("2_so3ng")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5pi8"]
+atlas = ExtResource("2_so3ng")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bn31i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e73ja")
+}],
+"loop": 1,
+"name": &"close",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_108gv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qm8jg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5pi8")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pu3f8"]
+size = Vector2(41, 58)
+
+[node name="Exitdoor" type="Area2D" unique_id=333208837]
+script = ExtResource("1_rwdud")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=756754181]
+texture_filter = 1
+position = Vector2(-4.000001, 2.4999962)
+scale = Vector2(1.3749999, 1.3541666)
+sprite_frames = SubResource("SpriteFrames_bn31i")
+animation = &"open"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=211930837]
+position = Vector2(-16.5, 7)
+shape = SubResource("RectangleShape2D_pu3f8")
+
+[node name="Label" type="Label" parent="." unique_id=989646476]
+visible = false
+texture_filter = 1
+texture_repeat = 1
+offset_left = -64.0
+offset_top = -56.0
+offset_right = 44.0
+offset_bottom = -33.0
+theme_override_colors/font_color = Color(1, 0.09411765, 0.078431375, 1)
+theme_override_font_sizes/font_size = 17
+text = "Need the Key!"

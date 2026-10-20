@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://djjef3ub5bq4q"]
+
+[ext_resource type="Texture2D" uid="uid://cx5aidgj6mvuh" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/1 Tiles/Tileset.png" id="1_rimen"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pu3f8"]
+size = Vector2(63, 6)
+
+[node name="platform" type="AnimatableBody2D" unique_id=325410287]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=433045643]
+texture_filter = 1
+texture = ExtResource("1_rimen")
+region_enabled = true
+region_rect = Rect2(192, 57, 64, 6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=253029640]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_pu3f8")
+one_way_collision = true
