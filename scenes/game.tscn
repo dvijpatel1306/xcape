@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bmpl4oceuj1cx" path="res://scripts/killzone.gd" id="4_iywne"]
 [ext_resource type="Texture2D" uid="uid://cx5aidgj6mvuh" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/1 Tiles/Tileset.png" id="4_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://y81jkmf7cjwm" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/5.png" id="5_kvuet"]
+[ext_resource type="Script" uid="uid://dqv73jtb666ox" path="res://scripts/camera_2d.gd" id="10_1kice"]
 [ext_resource type="Texture2D" uid="uid://c1qspj5cv4omh" path="res://assets/tileset/prison-tileset-pixel-art-assets/3 Objects/3 Stuff/21.png" id="10_ca42v"]
 [ext_resource type="PackedScene" uid="uid://p6ftnytirte" path="res://scenes/platform.tscn" id="10_vtaks"]
 [ext_resource type="PackedScene" uid="uid://djjef3ub5bq4q" path="res://scenes/platformlong.tscn" id="11_kvpfn"]
@@ -674,6 +675,7 @@ limit_top = -9999981
 limit_right = 9999983
 limit_bottom = 273
 limit_smoothed = true
+script = ExtResource("10_1kice")
 
 [node name="killzone" parent="." unique_id=489472781 instance=ExtResource("3_lnu2h")]
 position = Vector2(16, -21)
