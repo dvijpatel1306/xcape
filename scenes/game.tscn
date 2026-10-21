@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cxn6ii25unix8" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/1.png" id="1_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://13lr178hln2s" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Texture2D" uid="uid://dms5wb22riowd" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/2.png" id="2_vtaks"]
+[ext_resource type="Script" uid="uid://dlvpxtu3n4nxd" path="res://scripts/background.gd" id="3_5newe"]
 [ext_resource type="Texture2D" uid="uid://cg67dilyvhryr" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/3.png" id="3_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://dfm25b1yrvrdt" path="res://scenes/killzone.tscn" id="3_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://d08yail3cmjr0" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/4.png" id="4_dinhu"]
@@ -20,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://c8cko8cmikj7n" path="res://assets/tileset/prison-tileset-pixel-art-assets/3 Objects/3 Stuff/4.png" id="14_rysoc"]
 [ext_resource type="PackedScene" uid="uid://cb5dm7pi7ds2v" path="res://scenes/exitdoor.tscn" id="16_264po"]
 [ext_resource type="PackedScene" uid="uid://dq68p1rpu4s1w" path="res://scenes/spikes.tscn" id="18_ssvqc"]
+[ext_resource type="PackedScene" uid="uid://dq0qycehc75la" path="res://scenes/movingplatform.tscn" id="19_37s47"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("4_lbhrr")
@@ -538,7 +540,7 @@ distance = 38.0
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lbhrr"]
 load_path = "res://.godot/imported/Pointer1.png-57af499305b4124d73e0512358578f0b.ctex"
 
-[sub_resource type="Animation" id="Animation_kvpfn"]
+[sub_resource type="Animation" id="Animation_37s47"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -553,9 +555,9 @@ tracks/0/keys = {
 "values": [Vector2(-61, -245)]
 }
 
-[sub_resource type="Animation" id="Animation_dinhu"]
+[sub_resource type="Animation" id="Animation_bt5mj"]
 resource_name = "move"
-length = 2.0
+length = 1.8
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -564,19 +566,19 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 2),
+"times": PackedFloat32Array(0, 1.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(-61, -245), Vector2(145, -245)]
+"values": [Vector2(-61, -245), Vector2(140, -245)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_kvuet"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e1j6l"]
 _data = {
-&"RESET": SubResource("Animation_kvpfn"),
-&"move": SubResource("Animation_dinhu")
+&"RESET": SubResource("Animation_37s47"),
+&"move": SubResource("Animation_bt5mj")
 }
 
-[sub_resource type="Animation" id="Animation_kvuet"]
+[sub_resource type="Animation" id="Animation_pl11u"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -588,12 +590,12 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(722, -136)]
+"values": [Vector2(723, -148)]
 }
 
-[sub_resource type="Animation" id="Animation_trtic"]
+[sub_resource type="Animation" id="Animation_bhx41"]
 resource_name = "move"
-length = 2.0
+length = 1.6666666
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -602,16 +604,16 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 2),
+"times": PackedFloat32Array(0, 1.6666666),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(722, -136), Vector2(574, -136)]
+"values": [Vector2(723, -148), Vector2(566, -148)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_ir15t"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qnb83"]
 _data = {
-&"RESET": SubResource("Animation_kvuet"),
-&"move": SubResource("Animation_trtic")
+&"RESET": SubResource("Animation_pl11u"),
+&"move": SubResource("Animation_bhx41")
 }
 
 [node name="game" type="Node2D" unique_id=904245195]
@@ -619,7 +621,7 @@ position = Vector2(2, 0)
 
 [node name="spikes" parent="." unique_id=908661054 instance=ExtResource("18_ssvqc")]
 texture_filter = 1
-position = Vector2(730, 98)
+position = Vector2(721, 98)
 
 [node name="tileset" type="TileMap" parent="." unique_id=781363461]
 texture_filter = 1
@@ -630,6 +632,7 @@ layer_0/tile_data = PackedInt32Array(65529, 2, 0, 65530, 65538, 0, 65531, 2, 0, 
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=566622600]
 layer = -1
+script = ExtResource("3_5newe")
 
 [node name="layer1" type="Sprite2D" parent="Background" unique_id=1527787820]
 texture_filter = 1
@@ -674,7 +677,9 @@ limit_left = -10000017
 limit_top = -9999981
 limit_right = 9999983
 limit_bottom = 273
-limit_smoothed = true
+position_smoothing_speed = 8.0
+drag_top_margin = 0.3
+drag_bottom_margin = 0.3
 script = ExtResource("10_1kice")
 
 [node name="killzone" parent="." unique_id=489472781 instance=ExtResource("3_lnu2h")]
@@ -765,22 +770,22 @@ texture = ExtResource("10_ca42v")
 
 [node name="platfroms" type="Node" parent="." unique_id=294657031]
 
-[node name="platform" parent="platfroms" unique_id=325410287 instance=ExtResource("10_vtaks")]
+[node name="1movingplatform" parent="platfroms" unique_id=325410287 instance=ExtResource("19_37s47")]
 position = Vector2(-61, -245)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="platfroms/platform" unique_id=287336902]
-libraries/ = SubResource("AnimationLibrary_kvuet")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platfroms/1movingplatform" unique_id=1989879276]
+libraries/ = SubResource("AnimationLibrary_e1j6l")
+autoplay = &"move"
+
+[node name="2movingplatform2" parent="platfroms" unique_id=1207812591 instance=ExtResource("19_37s47")]
+position = Vector2(723, -148)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platfroms/2movingplatform2" unique_id=1020768350]
+libraries/ = SubResource("AnimationLibrary_qnb83")
 autoplay = &"move"
 
 [node name="platform2" parent="platfroms" unique_id=1603611577 instance=ExtResource("10_vtaks")]
 position = Vector2(381, -62)
-
-[node name="platform4" parent="platfroms" unique_id=370162531 instance=ExtResource("10_vtaks")]
-position = Vector2(722, -136)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="platfroms/platform4" unique_id=1115853876]
-libraries/ = SubResource("AnimationLibrary_ir15t")
-autoplay = &"move"
 
 [node name="platform3" parent="platfroms" unique_id=421101434 instance=ExtResource("11_kvpfn")]
 position = Vector2(406, -127)
