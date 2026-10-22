@@ -11,7 +11,7 @@ const STEP_HEIGHT = 18.0   # one 16 pixel tile plus a little extra
 
 var spawn_position = Vector2.ZERO
 var is_dead = false
-var deaths = 0
+
 
 func _ready():
 	spawn_position = global_position
@@ -75,7 +75,7 @@ func die(play_animation = true):
 	if is_dead:
 		return
 	is_dead = true
-	deaths += 1
+	GameState.deaths += 1
 	velocity = Vector2.ZERO
 
 	if play_animation:
@@ -86,6 +86,6 @@ func die(play_animation = true):
 
 	await get_tree().create_timer(RESPAWN_DELAY).timeout
 
-	global_position = spawn_position
-	anim.visible = true
-	is_dead = false
+	# put everything back to how the level started
+	GameState.reset_run()
+	get_tree().reload_current_scene()
