@@ -23,6 +23,7 @@ GameState="*uid://qq4trfr81360"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/vsync/vsync_mode=0
 
 [dotnet]
 
@@ -31,6 +32,7 @@ project/assembly_name="Xcape"
 [physics]
 
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 
