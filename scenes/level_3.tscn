@@ -1,0 +1,173 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://cxn6ii25unix8" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/1.png" id="1_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://dms5wb22riowd" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/2.png" id="2_vtaks"]
+[ext_resource type="Script" uid="uid://dlvpxtu3n4nxd" path="res://scripts/background.gd" id="3_5newe"]
+[ext_resource type="Texture2D" uid="uid://cg67dilyvhryr" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/3.png" id="3_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://d08yail3cmjr0" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/4.png" id="4_dinhu"]
+[ext_resource type="Texture2D" uid="uid://y81jkmf7cjwm" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/5.png" id="5_kvuet"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/platformlong.tscn" id="platform"]
+[ext_resource type="PackedScene" path="res://scenes/movingplatform.tscn" id="moving"]
+[ext_resource type="PackedScene" path="res://scenes/key.tscn" id="key"]
+[ext_resource type="PackedScene" path="res://scenes/exitdoor.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/money.tscn" id="money"]
+[ext_resource type="PackedScene" path="res://scenes/spikes.tscn" id="spikes"]
+[ext_resource type="PackedScene" path="res://scenes/laser.tscn" id="laser"]
+[ext_resource type="Script" path="res://scripts/cash_label.gd" id="cash"]
+[ext_resource type="Script" path="res://scripts/camera_2d.gd" id="camera"]
+[ext_resource type="Script" path="res://scripts/platform_motion.gd" id="motion"]
+
+[node name="Level3" type="Node2D"]
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+script = ExtResource("3_5newe")
+
+[node name="layer1" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(576, 324)
+scale = Vector2(2, 2)
+texture = ExtResource("1_0tnpc")
+
+[node name="layer2" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(576, 324)
+scale = Vector2(2, 2)
+texture = ExtResource("2_vtaks")
+
+[node name="layer3" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(576, 324)
+scale = Vector2(2, 2)
+texture = ExtResource("3_kvpfn")
+
+[node name="layer4" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(576, 324)
+scale = Vector2(2, 2)
+texture = ExtResource("4_dinhu")
+
+[node name="layer5" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(576, 324)
+scale = Vector2(2, 2)
+texture = ExtResource("5_kvuet")
+
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Platforms" type="Node2D" parent="World"]
+
+[node name="Platform1" parent="World/Platforms" instance=ExtResource("platform")]
+position = Vector2(80, 320)
+scale = Vector2(2.5, 1)
+
+[node name="Platform2" parent="World/Platforms" instance=ExtResource("platform")]
+position = Vector2(288, 320)
+scale = Vector2(3.0, 1)
+
+[node name="Platform3" parent="World/Platforms" instance=ExtResource("platform")]
+position = Vector2(528, 320)
+scale = Vector2(3.0, 1)
+
+[node name="Platform4" parent="World/Platforms" instance=ExtResource("platform")]
+position = Vector2(768, 320)
+scale = Vector2(3.0, 1)
+
+[node name="Platform5" parent="World/Platforms" instance=ExtResource("platform")]
+position = Vector2(1008, 288)
+scale = Vector2(3.0, 1)
+
+[node name="Platform6" parent="World/Platforms" instance=ExtResource("platform")]
+position = Vector2(1248, 288)
+scale = Vector2(3.0, 1)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Laser1" parent="Hazards" instance=ExtResource("laser")]
+position = Vector2(275, 214)
+length = 96.0
+warn_time = 0.8
+on_time = 1.2
+off_time = 2.0
+start_delay = 0.0
+
+[node name="Laser2" parent="Hazards" instance=ExtResource("laser")]
+position = Vector2(515, 214)
+length = 96.0
+warn_time = 0.8
+on_time = 1.2
+off_time = 2.0
+start_delay = 0.8
+
+[node name="Laser3" parent="Hazards" instance=ExtResource("laser")]
+position = Vector2(755, 214)
+length = 96.0
+warn_time = 0.8
+on_time = 1.2
+off_time = 2.0
+start_delay = 1.6
+
+[node name="Laser4" parent="Hazards" instance=ExtResource("laser")]
+position = Vector2(995, 182)
+length = 96.0
+warn_time = 0.8
+on_time = 1.2
+off_time = 2.0
+start_delay = 0.4
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Key" parent="Pickups" instance=ExtResource("key")]
+position = Vector2(1120, 248)
+
+[node name="Money1" parent="Pickups" instance=ExtResource("money")]
+position = Vector2(264, 288)
+
+[node name="Money2" parent="Pickups" instance=ExtResource("money")]
+position = Vector2(504, 288)
+
+[node name="Money3" parent="Pickups" instance=ExtResource("money")]
+position = Vector2(744, 288)
+
+[node name="Money4" parent="Pickups" instance=ExtResource("money")]
+position = Vector2(984, 256)
+
+[node name="Money5" parent="Pickups" instance=ExtResource("money")]
+position = Vector2(1224, 256)
+
+[node name="Exitdoor" parent="." instance=ExtResource("door")]
+position = Vector2(1290, 251)
+
+[node name="player" parent="." instance=ExtResource("player")]
+position = Vector2(48, 290)
+
+[node name="Camera2D" type="Camera2D" parent="player"]
+position = Vector2(40, -60)
+zoom = Vector2(1.75, 1.75)
+position_smoothing_enabled = true
+script = ExtResource("camera")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="CashLabel" type="Label" parent="HUD"]
+offset_left = 17.0
+offset_top = 5.0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+script = ExtResource("cash")
+
+[node name="LevelLabel" type="Label" parent="HUD"]
+offset_left = 17.0
+offset_top = 40.0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "Level 3 - Laser Corridor"
+
+[node name="Hint" type="Label" parent="HUD"]
+offset_left = 17.0
+offset_top = 68.0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "Collect the key, then find the exit.\nArrows: move  |  Space / Up: jump  |  Hold Z: look around"
