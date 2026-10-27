@@ -1,4 +1,4 @@
 extends Label
 
 func _process(_delta):
-	text = "Cash: " + str(GameState.cash)
+	text = "Coins: " + str(GameState.coins)

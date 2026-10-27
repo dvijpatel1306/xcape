@@ -13,18 +13,18 @@ const MENU = "res://scenes/main_menu.tscn"
 
 var current_level = 0
 var has_key = false
-var cash = 0
+var coins = 0
 var deaths = 0
 
 
 func reset_run():
 	has_key = false
-	cash = 0
+	coins = 0
 
 func start_game():
 	current_level = 0
 	has_key = false
-	cash = 0
+	coins = 0
 	deaths = 0
 	get_tree().call_deferred("change_scene_to_file", LEVEL)
 

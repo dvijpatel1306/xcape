@@ -6,7 +6,7 @@ func _ready():
 
 func _on_body_entered(body):
 	if body.has_method("die"):
-		GameState.cash += 1
+		GameState.coins += 1
 		queue_free()
 		
 		

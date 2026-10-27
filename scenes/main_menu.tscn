@@ -3,6 +3,22 @@
 [ext_resource type="Script" uid="uid://5fpu4btd2mu8" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="Texture2D" uid="uid://dudaw0r10aawg" path="res://assets/sprites/xcape logo/xcape_logo.png" id="2_ekxnf"]
 
+[sub_resource type="StyleBoxFlat" id="HowPanelStyle"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.035, 0.12, 0.15, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.75, 0.68, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
 [node name="MainMenu" type="Control" unique_id=1842414515]
 layout_mode = 3
 anchors_preset = 15
@@ -61,28 +77,72 @@ text = "Quit"
 
 [node name="HowPanel" type="PanelContainer" parent="." unique_id=148412306]
 visible = false
-custom_minimum_size = Vector2(600, 260)
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -300.0
-offset_top = -260.0
-offset_right = 300.0
+anchor_left = 0.06
+anchor_top = 0.06
+anchor_right = 0.94
+anchor_bottom = 0.94
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("HowPanelStyle")
 
 [node name="VBox" type="VBoxContainer" parent="HowPanel" unique_id=2140841454]
 layout_mode = 2
+theme_override_constants/separation = 14
 
-[node name="HowLabel" type="Label" parent="HowPanel/VBox" unique_id=1103055905]
+[node name="Title" type="Label" parent="HowPanel/VBox"]
 layout_mode = 2
-text = "Left and right arrows move, space bar or up arrow to  jumps. Grab the keycard, then reach the exit in time! Watch out for traps!"
-vertical_alignment = 2
-autowrap_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.43, 1)
+theme_override_font_sizes/font_size = 28
+text = "HOW TO PLAY"
+
+[node name="Scroll" type="ScrollContainer" parent="HowPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="HowLabel" type="RichTextLabel" parent="HowPanel/VBox/Scroll" unique_id=1103055905]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+text = "[b]YOUR MISSION[/b]
+Escape through six increasingly difficult levels. Find the golden key in each level, then touch the exit door to open it and continue. The door stays locked until you have the key. Completing Level 6 returns you to the main menu.
+
+[b]CONTROLS[/b]
+Left / Right Arrow: move left or right.
+Space or Up Arrow: jump while standing on a platform. You cannot jump again in midair.
+Hold Z: zoom out to inspect the route ahead. Release Z to return to the normal view.
+
+[b]GOLDEN KEYS AND COINS[/b]
+Touch the golden key to collect it. Each new level needs its own key.
+Touch spinning gold coins to collect them. Each coin adds 1 to the Coins counter. Coins are optional; the key is required to escape.
+The key and coin count reset when you die or enter the next level. Coins do not carry between levels.
+
+[b]PLATFORMS AND JUMPS[/b]
+Line up your jumps and aim for the middle of each landing. Ride moving platforms across wide gaps, then jump onto solid ground. Wait in a safe place if a platform is too far away.
+In Level 6, red-brick platforms have a bright top edge to mark the landing surface.
+
+[b]TRAPS AND HAZARDS[/b]
+Spikes: touching them is fatal. Jump over them or choose a safe route.
+Lasers: watch the warning, then cross while the beam is off. An active beam is fatal, even if it switches on while you are standing in it.
+Fire vents in Level 6: sparks warn that flames are about to rise. Wait for the flames to stop or jump clear of them.
+Water pools in Level 6: falling into the water is fatal. Use the platforms to cross.
+Water jet in Level 6: warning spray appears before the jet fires. Time your crossing during its quiet period or jump clear of the active spray.
+Falling off the level or entering a kill zone also restarts the level.
+
+[b]WHEN YOU DIE[/b]
+You automatically restart the current level from its starting position. Platforms, hazards, coins, and the golden key return to their starting state. Collect the key again before heading to the exit.
+
+[b]TIPS FOR A SUCCESSFUL ESCAPE[/b]
+Use Z to plan your next few jumps. Watch a full hazard cycle before moving. Pause on safe platforms between obstacles, and focus on reaching the exit before chasing risky coins. There is no countdown timer.
+
+Scroll to read all instructions. Select Back or press Escape to return to the menu."
 
 [node name="BackButton" type="Button" parent="HowPanel/VBox" unique_id=398539140]
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "Back"
