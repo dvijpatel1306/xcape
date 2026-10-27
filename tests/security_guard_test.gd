@@ -33,9 +33,9 @@ func _run():
 	_check(not door.opening, "Exit must remain locked while the guard is alive.")
 	player.get_node("AnimatedSprite2D").flip_h = true
 	guard.receive_hit(player)
-	_check(guard.health == 3, "Punches facing away must not hit the guard.")
+	_check(guard.health == 5, "Punches facing away must not hit the guard.")
 	player.get_node("AnimatedSprite2D").flip_h = false
-	for hit in range(3):
+	for hit in range(5):
 		guard.stun_time = 0.0
 		player.attack_cooldown = 0.0
 		var event := InputEventKey.new()
@@ -43,7 +43,7 @@ func _run():
 		event.pressed = true
 		player._unhandled_input(event)
 		await create_timer(0.40).timeout
-		_check(guard.health == 2 - hit, "Each punch must remove exactly one guard health.")
+		_check(guard.health == 4 - hit, "Each punch must remove exactly one guard health.")
 		_check(energy.get_node("Columns/Guard/Bar").value == guard.health, "Guard energy bar must track punch damage.")
 	_check(get_nodes_in_group("security_guards").is_empty(), "Defeated guard must release the exit lock.")
 	await create_timer(0.5).timeout

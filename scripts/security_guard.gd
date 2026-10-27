@@ -3,7 +3,9 @@ extends CharacterBody2D
 @export var patrol_distance: float = 56.0
 @export var speed: float = 38.0
 
-var health: int = 3
+const MAX_HEALTH = 5
+
+var health: int = MAX_HEALTH
 var origin_x: float
 var facing: float = -1.0
 var attack_cooldown: float = 0.4

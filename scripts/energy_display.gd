@@ -18,6 +18,7 @@ func _update_bars():
 	if not guards.is_empty():
 		guard = guards[0]
 		has_guard = true
+		$Columns/Guard/Bar.max_value = guard.MAX_HEALTH
 	$Columns/Guard.visible = has_guard
 	if has_guard:
 		var health: int = guard.health if is_instance_valid(guard) else 0
