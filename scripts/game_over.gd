@@ -1,6 +1,9 @@
 extends Control
 
 func _ready():
+	if GameState.checkpoint_level > 0:
+		$Center/Panel/VBox/Subtitle.text = "Level 3 cleared. Your checkpoint is saved."
+		$Center/Panel/VBox/TryAgain.text = "Continue from Level %d" % (GameState.checkpoint_level + 1)
 	var score: int = GameState.get_score()
 	$Center/Panel/VBox/Score.text = "Final score: %d" % score
 	var score_color := Color.WHITE
@@ -15,7 +18,7 @@ func _ready():
 	$Center/Panel/VBox/TryAgain.grab_focus()
 
 func _try_again():
-	GameState.start_game()
+	GameState.retry_game()
 
 func _main_menu():
 	get_tree().change_scene_to_file(GameState.MENU)

@@ -16,6 +16,7 @@ const DEATH_PENALTY = 500
 const EXTRA_LIFE_SCORE = 10000
 
 var current_level = 0
+var checkpoint_level: int = 0
 var has_key = false
 var coins = 0
 var deaths = 0
@@ -62,7 +63,14 @@ func restart_after_death():
 		get_tree().reload_current_scene()
 
 func start_game():
-	current_level = 0
+	checkpoint_level = 0
+	_start_at_level(0)
+
+func retry_game():
+	_start_at_level(checkpoint_level)
+
+func _start_at_level(level_index: int):
+	current_level = level_index
 	has_key = false
 	coins = 0
 	deaths = 0
@@ -71,13 +79,16 @@ func start_game():
 	next_extra_life_score = EXTRA_LIFE_SCORE
 	extra_life_message_until_msec = 0
 	collected_coins.clear()
-	get_tree().call_deferred("change_scene_to_file", LEVEL)
+	get_tree().call_deferred("change_scene_to_file", LEVELS[current_level])
 
 func finish_level():
 	if lives <= 0:
 		return
 	# Resolve the scene as well so testing a level with F6 advances correctly.
 	current_level = LEVELS.find(get_tree().current_scene.scene_file_path) + 1
+	# Clearing Level 3 saves the beginning of Level 4 for Game Over retries.
+	if current_level == 3:
+		checkpoint_level = 3
 	has_key = false
 	collected_coins.clear()
 	var next_scene = MENU
