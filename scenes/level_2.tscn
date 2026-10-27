@@ -167,11 +167,5 @@ scale = Vector2(0.5, 1)
 position = Vector2(312, 285)
 scale = Vector2(0.5, 1.25)
 
-[node name="EnergyPickup1" parent="Pickups" instance=ExtResource("energy_pickup")]
-position = Vector2(400, 220)
-
-[node name="EnergyPickup2" parent="World/Platforms/MovingPlatform1" instance=ExtResource("energy_pickup")]
-position = Vector2(8, -28)
-
 [node name="EnergyPickup3" parent="Pickups" instance=ExtResource("energy_pickup")]
 position = Vector2(1456, 292)
