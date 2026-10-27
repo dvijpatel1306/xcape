@@ -1,6 +1,9 @@
 extends Control
 
 func _ready():
+	if GameState.lives <= 0:
+		$VBox/RunResult.text = "GAME OVER\nFinal score: %d\nSelect Start for three new lives." % GameState.get_score()
+		$VBox/RunResult.visible = true
 	$VBox/StartButton.pressed.connect(_on_start)
 	$VBox/HowButton.pressed.connect(_on_how)
 	$VBox/QuitButton.pressed.connect(_on_quit)

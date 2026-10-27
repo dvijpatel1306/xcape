@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://5fpu4btd2mu8" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="Texture2D" uid="uid://dudaw0r10aawg" path="res://assets/sprites/xcape logo/xcape_logo.png" id="2_ekxnf"]
 
+[ext_resource type="Script" path="res://scripts/lives_label.gd" id="lives_label"]
+
 [sub_resource type="StyleBoxFlat" id="HowPanelStyle"]
 content_margin_left = 24.0
 content_margin_top = 20.0
@@ -59,6 +61,13 @@ layout_mode = 2
 texture = ExtResource("2_ekxnf")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="RunResult" type="Label" parent="VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.43, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="VBox" unique_id=1366878641]
 custom_minimum_size = Vector2(220, 44)
@@ -121,7 +130,7 @@ Hold Z: zoom out to inspect the route ahead. Release Z to return to the normal v
 Touch the golden key to collect it. Each new level needs its own key.
 Touch spinning gold coins to collect them. Each coin is worth 100 points, shown in the Score counter. For example, 5 coins earn 500 points. Coins are optional; the key is required to escape.
 Your score accumulates across levels. Completing a level carries your points into the next level. Starting a new game resets the score to zero.
-If you die, points collected during that attempt are lost, but points earned in completed levels stay safe. Each new level and retry requires you to collect its golden key again.
+You start each game with 3 lives, shown at the top right. Every death costs 1 life and exactly 500 points. Your score can go below zero. Lives carry between levels and are not refilled when you complete a level. Each new level and retry requires you to collect its golden key again.
 
 [b]PLATFORMS AND JUMPS[/b]
 Line up your jumps and aim for the middle of each landing. Ride moving platforms across wide gaps, then jump onto solid ground. Wait in a safe place if a platform is too far away.
@@ -136,7 +145,8 @@ Water jet in Level 6: warning spray appears before the jet fires. Time your cros
 Falling off the level or entering a kill zone also restarts the level.
 
 [b]WHEN YOU DIE[/b]
-You automatically restart the current level from its starting position. Platforms, hazards, coin pickups, and the golden key return to their starting state. Your score returns to what it was when you entered this level. Collect the key again before heading to the exit.
+If you have lives remaining, you restart the current level from its starting position after losing 1 life and 500 points. Platforms, hazards, and the golden key reset. Your remaining score carries on, and coins you already collected stay collected so each coin can only award points once per level. Collect the key again before heading to the exit.
+When your third life is lost, the game ends and the menu shows your final score. Select Start to begin a new game with 3 lives and a score of zero.
 
 [b]TIPS FOR A SUCCESSFUL ESCAPE[/b]
 Use Z to plan your next few jumps. Watch a full hazard cycle before moving. Pause on safe platforms between obstacles, and focus on reaching the exit before chasing risky coins. There is no countdown timer.
@@ -147,3 +157,20 @@ Scroll to read all instructions. Select Back or press Escape to return to the me
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "Back"
+
+[node name="LivesLabel" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -210.0
+offset_top = 8.0
+offset_right = -18.0
+offset_bottom = 42.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Lives: 3 / 3"
+horizontal_alignment = 2
+script = ExtResource("lives_label")

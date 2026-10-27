@@ -9,11 +9,14 @@ func _ready():
 func _on_body_entered(body):
 	if opening or not body.has_method("die"):
 		return
+	if body.is_dead:
+		return
 	if GameState.has_key:
 		opening = true
 		$AnimatedSprite2D.play("open")
 		await $AnimatedSprite2D.animation_finished
-		GameState.finish_level()
+		if is_instance_valid(body) and not body.is_dead:
+			GameState.finish_level()
 	else:
 		show_locked()
 

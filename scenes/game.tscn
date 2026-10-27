@@ -24,6 +24,8 @@
 [ext_resource type="Script" uid="uid://m3o2ii3ko58j" path="res://scripts/cash_label.gd" id="23_bt5mj"]
 [ext_resource type="PackedScene" uid="uid://dk8uydvnstrcf" path="res://scenes/laser.tscn" id="24_e1j6l"]
 
+[ext_resource type="Script" path="res://scripts/lives_label.gd" id="lives_label"]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("4_lbhrr")
 0:0/0 = 0
@@ -820,3 +822,20 @@ position_smoothing_speed = 8.0
 drag_top_margin = 0.3
 drag_bottom_margin = 0.3
 script = ExtResource("10_1kice")
+
+[node name="LivesLabel" type="Label" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -210.0
+offset_top = 8.0
+offset_right = -18.0
+offset_bottom = 42.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Lives: 3 / 3"
+horizontal_alignment = 2
+script = ExtResource("lives_label")

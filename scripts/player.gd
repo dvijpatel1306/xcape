@@ -75,7 +75,7 @@ func die(play_animation = true):
 	if is_dead:
 		return
 	is_dead = true
-	GameState.deaths += 1
+	GameState.register_death()
 	velocity = Vector2.ZERO
 
 	if play_animation:
@@ -86,6 +86,4 @@ func die(play_animation = true):
 
 	await get_tree().create_timer(RESPAWN_DELAY).timeout
 
-	# put everything back to how the level started
-	GameState.reset_run()
-	get_tree().reload_current_scene()
+	GameState.restart_after_death()
