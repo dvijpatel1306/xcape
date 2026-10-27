@@ -50,6 +50,27 @@ texture = SubResource("PlayerFace")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="RewardOverlay" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Message" type="Label" parent="RewardOverlay"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 88.0
+offset_right = 300.0
+offset_bottom = 132.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.36, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.08, 0.10, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "+1 LIFE! You earned an extra life!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Face2" type="TextureRect" parent="Faces"]
 custom_minimum_size = Vector2(36, 42)
 layout_mode = 2

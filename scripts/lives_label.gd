@@ -5,9 +5,16 @@ var displayed_total: int = -1
 
 func _ready():
 	_update_lives()
+	_update_reward_message()
 
 func _process(_delta):
 	_update_lives()
+	_update_reward_message()
+
+func _update_reward_message():
+	var remaining: float = (GameState.extra_life_message_until_msec - Time.get_ticks_msec()) / 1000.0
+	$RewardOverlay/Message.visible = remaining > 0.0
+	$RewardOverlay/Message.modulate.a = clampf(remaining / 0.5, 0.0, 1.0)
 
 func _update_lives():
 	var total_lives: int = GameState.STARTING_LIVES + GameState.bonus_lives_earned

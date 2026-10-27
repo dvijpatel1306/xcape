@@ -23,6 +23,7 @@ var deaths = 0
 var lives = STARTING_LIVES
 var bonus_lives_earned: int = 0
 var next_extra_life_score: int = EXTRA_LIFE_SCORE
+var extra_life_message_until_msec: int = 0
 var collected_coins: Dictionary = {}
 
 
@@ -45,6 +46,7 @@ func _award_extra_lives():
 		lives += 1
 		bonus_lives_earned += 1
 		next_extra_life_score += EXTRA_LIFE_SCORE
+		extra_life_message_until_msec = Time.get_ticks_msec() + 2500
 
 func register_death():
 	if lives <= 0:
@@ -68,6 +70,7 @@ func start_game():
 	lives = STARTING_LIVES
 	bonus_lives_earned = 0
 	next_extra_life_score = EXTRA_LIFE_SCORE
+	extra_life_message_until_msec = 0
 	collected_coins.clear()
 	get_tree().call_deferred("change_scene_to_file", LEVEL)
 
