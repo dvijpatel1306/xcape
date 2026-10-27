@@ -13,7 +13,7 @@ func _check(condition: bool, message: String):
 func _run():
 	var state = root.get_node("GameState")
 	var coin_script = load("res://scripts/money.gd")
-	for number in range(1, 7):
+	for number in range(1, state.LEVELS.size() + 1):
 		state.collected_coins.clear()
 		var path := "res://scenes/level_%d.tscn" % number
 		var level = load(path).instantiate()
@@ -27,7 +27,7 @@ func _run():
 		for node in level.find_children("*", "Area2D", true, false):
 			if node.get_script() == coin_script:
 				coins.append(node)
-		_check(coins.size() == 16 + 8 * number, "Incorrect coin total in Level %d: %d" % [number, coins.size()])
+		_check(coins.size() == [24, 32, 40, 56, 64][number - 1], "Incorrect coin total in Level %d: %d" % [number, coins.size()])
 		var ids: Dictionary = {}
 		for coin in coins:
 			_check(not ids.has(coin.pickup_id), "Duplicate coin identity in Level %d" % number)

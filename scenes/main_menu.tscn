@@ -110,7 +110,7 @@ theme_override_font_sizes/normal_font_size = 18
 theme_override_font_sizes/bold_font_size = 20
 bbcode_enabled = true
 text = "[b]YOUR MISSION[/b]
-Escape through six increasingly difficult levels. Find the golden key in each level, then touch the exit door to open it and continue. The door stays locked until you have the key. Completing Level 6 returns you to the main menu.
+Escape through five increasingly difficult levels. Find the golden key in each level, then touch the exit door to open it and continue. The door stays locked until you have the key. Completing Level 5 returns you to the main menu.
 
 [b]CONTROLS[/b]
 Left / Right Arrow: move left or right.
@@ -120,16 +120,16 @@ Hold Z: zoom out to inspect the route ahead. Release Z to return to the normal v
 
 [b]GOLDEN KEYS AND COINS[/b]
 Touch the golden key to collect it. Each new level needs its own key.
-Touch spinning gold coins to collect them. Each coin is worth 100 points, shown in the Score counter. For example, 5 coins earn 500 points. Coins are optional; the key is required to escape. Each level offers more coins than the last, from 24 in Level 1 to 64 in Level 6. Look for high coin arcs, narrow bonus ledges, moving-platform rewards, and timed hazard crossings. These optional routes offer more points at greater risk.
+Touch spinning gold coins to collect them. Each coin is worth 100 points, shown in the Score counter. For example, 5 coins earn 500 points. Coins are optional; the key is required to escape. Each level offers more coins than the last, from 24 in Level 1 to 64 in Level 5. Look for high coin arcs, narrow bonus ledges, moving-platform rewards, and timed hazard crossings. These optional routes offer more points at greater risk.
 Your score accumulates across levels. Completing a level carries your points into the next level. Starting a new game resets the score to zero.
 You start each game with 3 lives, shown as three player faces at the top right. A face dims each time you lose a life. Every death costs 1 life and exactly 500 points. Your score can go below zero. Lives carry between levels. Reaching 10,000 points earns an extra life, with another at 20,000, 30,000, and every further 10,000-point milestone. Each milestone rewards only once per game, even if a death penalty lowers your score and you reach it again. Extra lives appear as additional player faces. Each new level and retry requires you to collect its golden key again.
 
 [b]PLATFORMS AND JUMPS[/b]
 Line up your jumps and aim for the middle of each landing. Ride moving platforms across wide gaps, then jump onto solid ground. Wait in a safe place if a platform is too far away.
-In Level 6, red-brick platforms have a bright top edge to mark the landing surface.
+In Level 5, red-brick platforms have a bright top edge to mark the landing surface.
 
 [b]ENERGY AND PICKUPS[/b]
-In Levels 1, 3, 4, 5, and 6, moving left or right slowly uses energy. Each jump also uses a small amount. Standing still or waiting on a moving platform does not use energy, but does not refill it. Reaching zero energy costs 1 life and 500 points.
+In Levels 1, 3, 4, and 5, moving left or right slowly uses energy. Each jump also uses a small amount. Standing still or waiting on a moving platform does not use energy, but does not refill it. Reaching zero energy costs 1 life and 500 points.
 Collect the glowing green battery icons to restore 25 energy, up to a maximum of 100. Every level and retry starts with full energy. Pickups return when you retry the level.
 Level 2 keeps its five-punch health system: moving and jumping do not drain health. A green battery restores one health point there, up to five. Full-energy or full-health players leave pickups available for later.
 
@@ -139,9 +139,9 @@ A guard patrols near the Level 2 exit. Face them and press F to punch. The guard
 [b]TRAPS AND HAZARDS[/b]
 Spikes: touching them is fatal. Jump over them or choose a safe route.
 Lasers: watch the warning, then cross while the beam is off. An active beam is fatal, even if it switches on while you are standing in it.
-Fire vents in Level 6: sparks warn that flames are about to rise. Wait for the flames to stop or jump clear of them.
-Water pools in Level 6: falling into the water is fatal. Use the platforms to cross.
-Water jet in Level 6: warning spray appears before the jet fires. Time your crossing during its quiet period or jump clear of the active spray.
+Fire vents in Level 5: sparks warn that flames are about to rise. Wait for the flames to stop or jump clear of them.
+Water pools in Level 5: falling into the water is fatal. Use the platforms to cross.
+Water jet in Level 5: warning spray appears before the jet fires. Time your crossing during its quiet period or jump clear of the active spray.
 Falling off the level or entering a kill zone also restarts the level.
 
 [b]WHEN YOU DIE[/b]
