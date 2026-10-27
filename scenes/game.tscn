@@ -23,6 +23,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/energy_display.tscn" id="energy_display"]
 
+[ext_resource type="PackedScene" path="res://scenes/energy_pickup.tscn" id="energy_pickup"]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("4_lbhrr")
 0:0/0 = 0
@@ -800,3 +802,15 @@ drag_bottom_margin = 0.3
 script = ExtResource("10_1kice")
 
 [node name="EnergyDisplay" parent="HUD" instance=ExtResource("energy_display")]
+
+[node name="EnergyPickup1" parent="Pickups" instance=ExtResource("energy_pickup")]
+position = Vector2(60, 104)
+
+[node name="EnergyPickup2" parent="Pickups" instance=ExtResource("energy_pickup")]
+position = Vector2(7, -337)
+
+[node name="EnergyPickup3" parent="World/platfroms/platform3" instance=ExtResource("energy_pickup")]
+position = Vector2(0, -28)
+
+[node name="EnergyPickup4" parent="World/platfroms/2movingplatform2" instance=ExtResource("energy_pickup")]
+position = Vector2(0, -28)

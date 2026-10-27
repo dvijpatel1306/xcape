@@ -43,6 +43,11 @@ func _run():
 		event.pressed = true
 		player._unhandled_input(event)
 		await create_timer(0.40).timeout
+		# Wait for the chained animation timers even on slower test frames.
+		for frame in range(60):
+			if not player.is_attacking:
+				break
+			await process_frame
 		_check(guard.health == 4 - hit, "Each punch must remove exactly one guard health.")
 		_check(energy.get_node("Columns/Guard/Bar").value == guard.health, "Guard energy bar must track punch damage.")
 	_check(get_nodes_in_group("security_guards").is_empty(), "Defeated guard must release the exit lock.")

@@ -12,8 +12,14 @@ func _process(_delta):
 func _update_bars():
 	var player = get_tree().get_first_node_in_group("player")
 	if is_instance_valid(player):
-		$Columns/Player/Bar.max_value = player.MAX_HEALTH
-		$Columns/Player/Bar.value = player.health
+		if player.movement_energy_enabled:
+			$Columns/Player/Title.text = "PLAYER ENERGY"
+			$Columns/Player/Bar.max_value = player.MAX_ENERGY
+			$Columns/Player/Bar.value = player.energy
+		else:
+			$Columns/Player/Title.text = "PLAYER"
+			$Columns/Player/Bar.max_value = player.MAX_HEALTH
+			$Columns/Player/Bar.value = player.health
 	var guards := get_tree().get_nodes_in_group("security_guards")
 	if not guards.is_empty():
 		guard = guards[0]

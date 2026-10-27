@@ -7,6 +7,11 @@ const RESPAWN_DELAY = 0.8
 const SPRITE_SHIFT = 8.0
 const STEP_HEIGHT = 18.0   # one 16 pixel tile plus a little extra
 const MAX_HEALTH = 5
+const MAX_ENERGY = 100.0
+const MOVE_ENERGY_PER_SECOND = 1.5
+const JUMP_ENERGY_COST = 3.0
+
+@export var movement_energy_enabled: bool = true
 
 @onready var anim = $AnimatedSprite2D
 
@@ -15,6 +20,7 @@ var is_dead = false
 var is_attacking = false
 var attack_cooldown: float = 0.0
 var health: int = MAX_HEALTH
+var energy: float = MAX_ENERGY
 var damage_locked: bool = false
 var hurt_time: float = 0.0
 var attack_id: int = 0
@@ -43,6 +49,9 @@ func _physics_process(delta):
 	# jump with space bar or up arrow
 	if (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up")) and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		_spend_energy(JUMP_ENERGY_COST)
+		if is_dead:
+			return
 
 	# left and right
 	var direction = Input.get_axis("ui_left", "ui_right")
@@ -55,7 +64,33 @@ func _physics_process(delta):
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
+	# Only walking under player control costs energy, not waiting on a lift.
+	if direction != 0.0 and absf(velocity.x) > 0.1:
+		_spend_energy(MOVE_ENERGY_PER_SECOND * delta)
+	if is_dead:
+		return
 	update_animation(direction)
+
+func _spend_energy(amount: float):
+	if not movement_energy_enabled or is_dead:
+		return
+	energy = maxf(0.0, energy - amount)
+	if energy <= 0.0:
+		die()
+
+func restore_energy(amount: float = 25.0) -> bool:
+	if is_dead:
+		return false
+	if movement_energy_enabled:
+		if energy >= MAX_ENERGY:
+			return false
+		energy = minf(MAX_ENERGY, energy + amount)
+	else:
+		# Level 2 keeps its five-punch combat health instead of movement drain.
+		if health >= MAX_HEALTH:
+			return false
+		health = mini(MAX_HEALTH, health + 1)
+	return true
 
 func try_step_up(direction, delta):
 	# only walk up steps while standing on the ground
@@ -126,6 +161,7 @@ func die(play_animation = true):
 		return
 	is_dead = true
 	health = 0
+	energy = 0.0
 	anim.modulate = Color.WHITE
 	GameState.register_death()
 	velocity = Vector2.ZERO

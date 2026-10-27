@@ -23,6 +23,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/prison_stairs.tscn" id="stairs"]
 
+[ext_resource type="PackedScene" path="res://scenes/energy_pickup.tscn" id="energy_pickup"]
+
 [node name="Level2" type="Node2D"]
 
 [node name="Background" type="CanvasLayer" parent="."]
@@ -123,6 +125,7 @@ position = Vector2(1320, 288)
 position = Vector2(1536, 283)
 
 [node name="player" parent="." instance=ExtResource("player")]
+movement_energy_enabled = false
 position = Vector2(48, 290)
 
 [node name="Camera2D" type="Camera2D" parent="player"]
@@ -163,3 +166,12 @@ scale = Vector2(0.5, 1)
 [node name="UpperStairs" parent="World/Platforms" instance=ExtResource("stairs")]
 position = Vector2(312, 285)
 scale = Vector2(0.5, 1.25)
+
+[node name="EnergyPickup1" parent="Pickups" instance=ExtResource("energy_pickup")]
+position = Vector2(400, 220)
+
+[node name="EnergyPickup2" parent="World/Platforms/MovingPlatform1" instance=ExtResource("energy_pickup")]
+position = Vector2(8, -28)
+
+[node name="EnergyPickup3" parent="Pickups" instance=ExtResource("energy_pickup")]
+position = Vector2(1456, 292)

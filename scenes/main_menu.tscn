@@ -131,6 +131,11 @@ You start each game with 3 lives, shown as three player faces at the top right. 
 Line up your jumps and aim for the middle of each landing. Ride moving platforms across wide gaps, then jump onto solid ground. Wait in a safe place if a platform is too far away.
 In Level 6, red-brick platforms have a bright top edge to mark the landing surface.
 
+[b]ENERGY AND PICKUPS[/b]
+In Levels 1, 3, 4, 5, and 6, moving left or right slowly uses energy. Each jump also uses a small amount. Standing still or waiting on a moving platform does not use energy, but does not refill it. Reaching zero energy costs 1 life and 500 points.
+Collect the glowing green battery icons to restore 25 energy, up to a maximum of 100. Every level and retry starts with full energy. Pickups return when you retry the level.
+Level 2 keeps its five-punch health system: moving and jumping do not drain health. A green battery restores one health point there, up to five. Full-energy or full-health players leave pickups available for later.
+
 [b]SECURITY GUARD[/b]
 A guard patrols near the Level 2 exit. Face them and press F to punch. The guard flashes red before striking; move or jump away, or interrupt the attack with a punch. You can take 5 guard punches per life. The green PLAYER energy bar at the top shows your remaining health. The red GUARD bar shows the guard's health. Each landed punch removes 1 health, with brief protection afterward. The fifth punch costs 1 life and 500 points, then you restart with full health if you have lives left. Other hazards remain instantly fatal. Defeat the guard and collect the golden key to use the exit.
 
