@@ -119,9 +119,9 @@ Hold Z: zoom out to inspect the route ahead. Release Z to return to the normal v
 
 [b]GOLDEN KEYS AND COINS[/b]
 Touch the golden key to collect it. Each new level needs its own key.
-Touch spinning gold coins to collect them. Each coin adds 1 to the Coins counter. Coins are optional; the key is required to escape.
-Coins accumulate across levels. Completing a level keeps its coins and carries your total into the next level. Starting a new game resets the total to zero.
-If you die, coins collected during that attempt are lost, but coins earned in completed levels stay safe. Each new level and retry requires you to collect its golden key again.
+Touch spinning gold coins to collect them. Each coin is worth 100 points, shown in the Score counter. For example, 5 coins earn 500 points. Coins are optional; the key is required to escape.
+Your score accumulates across levels. Completing a level carries your points into the next level. Starting a new game resets the score to zero.
+If you die, points collected during that attempt are lost, but points earned in completed levels stay safe. Each new level and retry requires you to collect its golden key again.
 
 [b]PLATFORMS AND JUMPS[/b]
 Line up your jumps and aim for the middle of each landing. Ride moving platforms across wide gaps, then jump onto solid ground. Wait in a safe place if a platform is too far away.
@@ -136,7 +136,7 @@ Water jet in Level 6: warning spray appears before the jet fires. Time your cros
 Falling off the level or entering a kill zone also restarts the level.
 
 [b]WHEN YOU DIE[/b]
-You automatically restart the current level from its starting position. Platforms, hazards, coin pickups, and the golden key return to their starting state. Your coin total returns to what it was when you entered this level. Collect the key again before heading to the exit.
+You automatically restart the current level from its starting position. Platforms, hazards, coin pickups, and the golden key return to their starting state. Your score returns to what it was when you entered this level. Collect the key again before heading to the exit.
 
 [b]TIPS FOR A SUCCESSFUL ESCAPE[/b]
 Use Z to plan your next few jumps. Watch a full hazard cycle before moving. Pause on safe platforms between obstacles, and focus on reaching the exit before chasing risky coins. There is no countdown timer.

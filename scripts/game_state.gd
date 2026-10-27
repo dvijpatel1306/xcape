@@ -10,6 +10,7 @@ const LEVELS = [
 	"res://scenes/level_6.tscn",
 ]
 const MENU = "res://scenes/main_menu.tscn"
+const COIN_POINTS = 100
 
 var current_level = 0
 var has_key = false
