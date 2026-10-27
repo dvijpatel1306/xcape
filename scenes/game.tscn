@@ -21,6 +21,8 @@
 [ext_resource type="Texture2D" uid="uid://bqfi86vp75e4w" path="res://assets/backgrounds/level_1_jail_cell.png" id="jail_cell"]
 [ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
 
+[ext_resource type="PackedScene" path="res://scenes/energy_display.tscn" id="energy_display"]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("4_lbhrr")
 0:0/0 = 0
@@ -796,3 +798,5 @@ position_smoothing_speed = 8.0
 drag_top_margin = 0.3
 drag_bottom_margin = 0.3
 script = ExtResource("10_1kice")
+
+[node name="EnergyDisplay" parent="HUD" instance=ExtResource("energy_display")]

@@ -138,7 +138,7 @@ Line up your jumps and aim for the middle of each landing. Ride moving platforms
 In Level 6, red-brick platforms have a bright top edge to mark the landing surface.
 
 [b]SECURITY GUARD[/b]
-A guard patrols near the Level 2 exit. Face them and press F to punch. The guard flashes red before striking; move or jump away, or interrupt the attack with a punch. You can take 5 guard punches per life. The counter above your player shows your remaining health. Each landed punch removes 1 health, with brief protection afterward. The fifth punch costs 1 life and 500 points, then you restart with full health if you have lives left. Other hazards remain instantly fatal. Defeat the guard and collect the golden key to use the exit.
+A guard patrols near the Level 2 exit. Face them and press F to punch. The guard flashes red before striking; move or jump away, or interrupt the attack with a punch. You can take 5 guard punches per life. The green PLAYER energy bar at the top shows your remaining health. The red GUARD bar shows the guard's health. Each landed punch removes 1 health, with brief protection afterward. The fifth punch costs 1 life and 500 points, then you restart with full health if you have lives left. Other hazards remain instantly fatal. Defeat the guard and collect the golden key to use the exit.
 
 [b]TRAPS AND HAZARDS[/b]
 Spikes: touching them is fatal. Jump over them or choose a safe route.

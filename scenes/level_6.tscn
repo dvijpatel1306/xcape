@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://13lr178hln2s" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" uid="uid://dq68p1rpu4s1w" path="res://scenes/spikes.tscn" id="spikes"]
 
+[ext_resource type="PackedScene" path="res://scenes/energy_display.tscn" id="energy_display"]
+
 [node name="Level6" type="Node2D" unique_id=627128360]
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=1785691256]
@@ -221,3 +223,5 @@ text = "Level 6 - Security Lockdown"
 
 
 [node name="LivesDisplay" parent="HUD" unique_id=118545800 instance=ExtResource("lives_display")]
+
+[node name="EnergyDisplay" parent="HUD" instance=ExtResource("energy_display")]

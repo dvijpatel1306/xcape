@@ -19,6 +19,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/security_guard.tscn" id="guard"]
 
+[ext_resource type="PackedScene" path="res://scenes/energy_display.tscn" id="energy_display"]
+
 [node name="Level2" type="Node2D"]
 
 [node name="Background" type="CanvasLayer" parent="."]
@@ -149,3 +151,5 @@ text = "Level 2 - Platform Challenge"
 
 [node name="SecurityGuard" parent="." instance=ExtResource("guard")]
 position = Vector2(1424, 290)
+
+[node name="EnergyDisplay" parent="HUD" instance=ExtResource("energy_display")]

@@ -28,8 +28,6 @@ func _ready():
 func _physics_process(delta):
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	hurt_time = maxf(0.0, hurt_time - delta)
-	$HealthLabel.visible = not get_tree().get_nodes_in_group("security_guards").is_empty()
-	$HealthLabel.text = "%d / %d" % [health, MAX_HEALTH]
 	if is_dead:
 		return
 
@@ -109,7 +107,6 @@ func receive_guard_hit():
 	if is_dead or damage_locked:
 		return
 	health -= 1
-	$HealthLabel.text = "%d / %d" % [health, MAX_HEALTH]
 	if health <= 0:
 		die()
 		return

@@ -16,7 +16,7 @@ var attack_token: int = 0
 func _ready():
 	origin_x = global_position.x
 	add_to_group("security_guards")
-	_update_health()
+	_clear_alert()
 
 func _physics_process(delta):
 	if health <= 0:
@@ -61,7 +61,7 @@ func _attack(player: CharacterBody2D):
 	var token := attack_token
 	sprite.play("idle")
 	sprite.modulate = Color("ff7868")
-	$HealthLabel.text = "!"
+	$AlertLabel.text = "!"
 	await get_tree().create_timer(0.35).timeout
 	if health <= 0 or token != attack_token:
 		return
@@ -74,7 +74,7 @@ func _attack(player: CharacterBody2D):
 	await get_tree().create_timer(0.30).timeout
 	if health > 0 and token == attack_token:
 		attacking = false
-		_update_health()
+		_clear_alert()
 
 func receive_hit(player: CharacterBody2D):
 	if health <= 0 or stun_time > 0.0:
@@ -89,10 +89,10 @@ func receive_hit(player: CharacterBody2D):
 	stun_time = 0.35
 	velocity = Vector2.ZERO
 	sprite.modulate = Color.WHITE
-	_update_health()
+	_clear_alert()
 	if health <= 0:
 		remove_from_group("security_guards")
-		$HealthLabel.text = "DEFEATED"
+		$AlertLabel.text = "DEFEATED"
 		$CollisionShape2D.set_deferred("disabled", true)
 		sprite.play("death")
 		await sprite.animation_finished
@@ -100,5 +100,5 @@ func receive_hit(player: CharacterBody2D):
 	else:
 		sprite.play("hurt")
 
-func _update_health():
-	$HealthLabel.text = "GUARD %d/3" % health
+func _clear_alert():
+	$AlertLabel.text = ""
