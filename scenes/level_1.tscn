@@ -25,6 +25,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/energy_pickup.tscn" id="energy_pickup"]
 
+[ext_resource type="PackedScene" path="res://scenes/platformlong.tscn" id="bonus_platform"]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("4_lbhrr")
 0:0/0 = 0
@@ -814,3 +816,76 @@ position = Vector2(0, -28)
 
 [node name="EnergyPickup4" parent="World/platfroms/2movingplatform2" instance=ExtResource("energy_pickup")]
 position = Vector2(0, -28)
+
+[node name="BonusRoutes" type="Node2D" parent="World"]
+
+[node name="BonusLedge1" parent="World/BonusRoutes" instance=ExtResource("bonus_platform")]
+position = Vector2(470, -175)
+scale = Vector2(0.75, 1)
+
+[node name="BonusLedge2" parent="World/BonusRoutes" instance=ExtResource("bonus_platform")]
+position = Vector2(548, -215)
+scale = Vector2(0.75, 1)
+
+[node name="BonusCoins1" type="Node2D" parent="World/BonusRoutes/BonusLedge1"]
+position = Vector2(0.5, 0)
+scale = Vector2(1.3333333333333333, 1)
+
+[node name="BonusCoin001" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" instance=ExtResource("12_264po")]
+position = Vector2(-28.000, -32.000)
+
+[node name="BonusCoin002" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" instance=ExtResource("12_264po")]
+position = Vector2(-14.000, -63.820)
+
+[node name="BonusCoin003" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" instance=ExtResource("12_264po")]
+position = Vector2(0.000, -77.000)
+
+[node name="BonusCoin004" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" instance=ExtResource("12_264po")]
+position = Vector2(14.000, -63.820)
+
+[node name="BonusCoin005" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" instance=ExtResource("12_264po")]
+position = Vector2(28.000, -32.000)
+
+[node name="BonusCoins2" type="Node2D" parent="World/BonusRoutes/BonusLedge2"]
+position = Vector2(0.5, 0)
+scale = Vector2(1.3333333333333333, 1)
+
+[node name="BonusCoin006" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" instance=ExtResource("12_264po")]
+position = Vector2(-28.000, -32.000)
+
+[node name="BonusCoin007" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" instance=ExtResource("12_264po")]
+position = Vector2(-14.000, -63.820)
+
+[node name="BonusCoin008" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" instance=ExtResource("12_264po")]
+position = Vector2(0.000, -77.000)
+
+[node name="BonusCoin009" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" instance=ExtResource("12_264po")]
+position = Vector2(14.000, -63.820)
+
+[node name="BonusCoin010" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" instance=ExtResource("12_264po")]
+position = Vector2(28.000, -32.000)
+
+[node name="BonusCoins3" type="Node2D" parent="World/platfroms/1movingplatform"]
+position = Vector2(8, 0)
+scale = Vector2(1.0, 1)
+
+[node name="BonusCoin011" parent="World/platfroms/1movingplatform/BonusCoins3" instance=ExtResource("12_264po")]
+position = Vector2(-36.000, -32.000)
+
+[node name="BonusCoin012" parent="World/platfroms/1movingplatform/BonusCoins3" instance=ExtResource("12_264po")]
+position = Vector2(-24.000, -54.000)
+
+[node name="BonusCoin013" parent="World/platfroms/1movingplatform/BonusCoins3" instance=ExtResource("12_264po")]
+position = Vector2(-12.000, -70.105)
+
+[node name="BonusCoin014" parent="World/platfroms/1movingplatform/BonusCoins3" instance=ExtResource("12_264po")]
+position = Vector2(0.000, -76.000)
+
+[node name="BonusCoin015" parent="World/platfroms/1movingplatform/BonusCoins3" instance=ExtResource("12_264po")]
+position = Vector2(12.000, -70.105)
+
+[node name="BonusCoin016" parent="World/platfroms/1movingplatform/BonusCoins3" instance=ExtResource("12_264po")]
+position = Vector2(24.000, -54.000)
+
+[node name="BonusCoin017" parent="World/platfroms/1movingplatform/BonusCoins3" instance=ExtResource("12_264po")]
+position = Vector2(36.000, -32.000)

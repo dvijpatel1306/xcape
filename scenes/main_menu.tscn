@@ -123,7 +123,7 @@ Hold Z: zoom out to inspect the route ahead. Release Z to return to the normal v
 
 [b]GOLDEN KEYS AND COINS[/b]
 Touch the golden key to collect it. Each new level needs its own key.
-Touch spinning gold coins to collect them. Each coin is worth 100 points, shown in the Score counter. For example, 5 coins earn 500 points. Coins are optional; the key is required to escape.
+Touch spinning gold coins to collect them. Each coin is worth 100 points, shown in the Score counter. For example, 5 coins earn 500 points. Coins are optional; the key is required to escape. Each level offers more coins than the last, from 24 in Level 1 to 64 in Level 6. Look for high coin arcs, narrow bonus ledges, moving-platform rewards, and timed hazard crossings. These optional routes offer more points at greater risk.
 Your score accumulates across levels. Completing a level carries your points into the next level. Starting a new game resets the score to zero.
 You start each game with 3 lives, shown as three player faces at the top right. A face dims each time you lose a life. Every death costs 1 life and exactly 500 points. Your score can go below zero. Lives carry between levels and are not refilled when you complete a level. Each new level and retry requires you to collect its golden key again.
 
