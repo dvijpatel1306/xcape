@@ -197,6 +197,7 @@ position = Vector2(2056, 171)
 position = Vector2(48, 290)
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=540421925]
+process_callback = 0
 position = Vector2(40, -60)
 zoom = Vector2(1.75, 1.75)
 position_smoothing_enabled = true

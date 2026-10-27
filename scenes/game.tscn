@@ -1,15 +1,10 @@
 [gd_scene format=3 uid="uid://he1qdcrh3823"]
 
-[ext_resource type="Texture2D" uid="uid://cxn6ii25unix8" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/1.png" id="1_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://13lr178hln2s" path="res://scenes/player.tscn" id="1_uwrxv"]
-[ext_resource type="Texture2D" uid="uid://dms5wb22riowd" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/2.png" id="2_vtaks"]
 [ext_resource type="Script" uid="uid://dlvpxtu3n4nxd" path="res://scripts/background.gd" id="3_5newe"]
-[ext_resource type="Texture2D" uid="uid://cg67dilyvhryr" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/3.png" id="3_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://dfm25b1yrvrdt" path="res://scenes/killzone.tscn" id="3_lnu2h"]
-[ext_resource type="Texture2D" uid="uid://d08yail3cmjr0" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/4.png" id="4_dinhu"]
 [ext_resource type="Script" uid="uid://bmpl4oceuj1cx" path="res://scripts/killzone.gd" id="4_iywne"]
 [ext_resource type="Texture2D" uid="uid://cx5aidgj6mvuh" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/1 Tiles/Tileset.png" id="4_lbhrr"]
-[ext_resource type="Texture2D" uid="uid://y81jkmf7cjwm" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/5.png" id="5_kvuet"]
 [ext_resource type="Script" uid="uid://dqv73jtb666ox" path="res://scripts/camera_2d.gd" id="10_1kice"]
 [ext_resource type="Texture2D" uid="uid://c1qspj5cv4omh" path="res://assets/tileset/prison-tileset-pixel-art-assets/3 Objects/3 Stuff/21.png" id="10_ca42v"]
 [ext_resource type="PackedScene" uid="uid://p6ftnytirte" path="res://scenes/platform.tscn" id="10_vtaks"]
@@ -23,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dq0qycehc75la" path="res://scenes/movingplatform.tscn" id="19_37s47"]
 [ext_resource type="Script" uid="uid://m3o2ii3ko58j" path="res://scripts/cash_label.gd" id="23_bt5mj"]
 [ext_resource type="PackedScene" uid="uid://dk8uydvnstrcf" path="res://scenes/laser.tscn" id="24_e1j6l"]
-
+[ext_resource type="Texture2D" uid="uid://bqfi86vp75e4w" path="res://assets/backgrounds/level_1_jail_cell.png" id="jail_cell"]
 [ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
@@ -626,35 +621,11 @@ position = Vector2(2, 0)
 layer = -1
 script = ExtResource("3_5newe")
 
-[node name="layer1" type="Sprite2D" parent="Background" unique_id=1527787820]
+[node name="JailCellInterior" type="Sprite2D" parent="Background" unique_id=622410598]
 texture_filter = 1
 position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("1_0tnpc")
-
-[node name="layer2" type="Sprite2D" parent="Background" unique_id=441214754]
-texture_filter = 1
-position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("2_vtaks")
-
-[node name="layer3" type="Sprite2D" parent="Background" unique_id=1677890508]
-texture_filter = 1
-position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("3_kvpfn")
-
-[node name="layer4" type="Sprite2D" parent="Background" unique_id=122580784]
-texture_filter = 1
-position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("4_dinhu")
-
-[node name="layer5" type="Sprite2D" parent="Background" unique_id=1291013919]
-texture_filter = 1
-position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("5_kvuet")
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("jail_cell")
 
 [node name="spikes" parent="." unique_id=908661054 instance=ExtResource("18_ssvqc")]
 texture_filter = 1
@@ -679,6 +650,8 @@ offset_top = 40.0
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 20
 text = "Level 1 - First Escape"
+
+[node name="LivesDisplay" parent="HUD" unique_id=1079226372 instance=ExtResource("lives_display")]
 
 [node name="World" type="Node" parent="." unique_id=603520290]
 
@@ -814,6 +787,7 @@ position = Vector2(-27, -31)
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=910888574]
 position = Vector2(6, -13)
 zoom = Vector2(1.75, 1.75)
+process_callback = 0
 limit_left = -10000017
 limit_top = -9999981
 limit_right = 9999983
@@ -822,5 +796,3 @@ position_smoothing_speed = 8.0
 drag_top_margin = 0.3
 drag_bottom_margin = 0.3
 script = ExtResource("10_1kice")
-
-[node name="LivesDisplay" parent="HUD" instance=ExtResource("lives_display")]

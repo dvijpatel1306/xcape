@@ -1,11 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" uid="uid://cxn6ii25unix8" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/1.png" id="1_0tnpc"]
-[ext_resource type="Texture2D" uid="uid://dms5wb22riowd" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/2.png" id="2_vtaks"]
 [ext_resource type="Script" uid="uid://dlvpxtu3n4nxd" path="res://scripts/background.gd" id="3_5newe"]
-[ext_resource type="Texture2D" uid="uid://cg67dilyvhryr" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/3.png" id="3_kvpfn"]
-[ext_resource type="Texture2D" uid="uid://d08yail3cmjr0" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/4.png" id="4_dinhu"]
-[ext_resource type="Texture2D" uid="uid://y81jkmf7cjwm" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/5.png" id="5_kvuet"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/platformlong.tscn" id="platform"]
 [ext_resource type="PackedScene" path="res://scenes/movingplatform.tscn" id="moving"]
@@ -20,42 +15,19 @@
 
 [ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
 
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_2_jail_corridor.png" id="jail_corridor"]
+
 [node name="Level2" type="Node2D"]
 
 [node name="Background" type="CanvasLayer" parent="."]
 layer = -1
 script = ExtResource("3_5newe")
 
-[node name="layer1" type="Sprite2D" parent="Background"]
+[node name="JailCorridor" type="Sprite2D" parent="Background"]
 texture_filter = 1
 position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("1_0tnpc")
-
-[node name="layer2" type="Sprite2D" parent="Background"]
-texture_filter = 1
-position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("2_vtaks")
-
-[node name="layer3" type="Sprite2D" parent="Background"]
-texture_filter = 1
-position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("3_kvpfn")
-
-[node name="layer4" type="Sprite2D" parent="Background"]
-texture_filter = 1
-position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("4_dinhu")
-
-[node name="layer5" type="Sprite2D" parent="Background"]
-texture_filter = 1
-position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("5_kvuet")
-
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("jail_corridor")
 
 [node name="World" type="Node2D" parent="."]
 
@@ -138,6 +110,7 @@ position = Vector2(1330, 283)
 position = Vector2(48, 290)
 
 [node name="Camera2D" type="Camera2D" parent="player"]
+process_callback = 0
 position = Vector2(40, -60)
 zoom = Vector2(1.75, 1.75)
 position_smoothing_enabled = true
