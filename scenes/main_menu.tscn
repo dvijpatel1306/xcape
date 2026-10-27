@@ -62,12 +62,6 @@ texture = ExtResource("2_ekxnf")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="RunResult" type="Label" parent="VBox"]
-visible = false
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.84, 0.43, 1)
-theme_override_font_sizes/font_size = 22
-horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="VBox" unique_id=1366878641]
 custom_minimum_size = Vector2(220, 44)
@@ -150,7 +144,7 @@ Falling off the level or entering a kill zone also restarts the level.
 
 [b]WHEN YOU DIE[/b]
 If you have lives remaining, you restart the current level from its starting position after losing 1 life and 500 points. Platforms, hazards, and the golden key reset. Your remaining score carries on, and coins you already collected stay collected so each coin can only award points once per level. Collect the key again before heading to the exit.
-When your third life is lost, the game ends and the menu shows your final score. Select Start to begin a new game with 3 lives and a score of zero.
+When your third life is lost, the Game Over screen shows your final score. Select Try Again to restart from Level 1 with 3 lives and a score of zero, or choose Main Menu to return to the menu.
 
 [b]TIPS FOR A SUCCESSFUL ESCAPE[/b]
 Use Z to plan your next few jumps. Watch a full hazard cycle before moving. Pause on safe platforms between obstacles, and focus on reaching the exit before chasing risky coins. There is no countdown timer.

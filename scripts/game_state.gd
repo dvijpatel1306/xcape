@@ -10,6 +10,7 @@ const LEVELS = [
 	"res://scenes/level_6.tscn",
 ]
 const MENU = "res://scenes/main_menu.tscn"
+const GAME_OVER = "res://scenes/game_over.tscn"
 const COIN_POINTS = 100
 const STARTING_LIVES = 3
 const DEATH_PENALTY = 500
@@ -44,7 +45,7 @@ func register_death():
 func restart_after_death():
 	reset_run()
 	if lives <= 0:
-		get_tree().change_scene_to_file(MENU)
+		get_tree().change_scene_to_file(GAME_OVER)
 	else:
 		get_tree().reload_current_scene()
 
