@@ -10,9 +10,9 @@
 [ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
 [ext_resource type="PackedScene" uid="uid://cxkr34tno8v4q" path="res://scenes/money.tscn" id="money"]
 [ext_resource type="Script" uid="uid://drguqmu02ovs7" path="res://scripts/platform_motion.gd" id="motion"]
-[ext_resource type="PackedScene" uid="uid://dq0qycehc75la" path="res://scenes/movingplatform.tscn" id="moving"]
+[ext_resource type="PackedScene" path="res://scenes/brick_moving_platform.tscn" id="moving"]
 [ext_resource type="Texture2D" uid="uid://vl8jys85fux5" path="res://assets/backgrounds/level_6_nature.png" id="nature"]
-[ext_resource type="PackedScene" uid="uid://djjef3ub5bq4q" path="res://scenes/platformlong.tscn" id="platform"]
+[ext_resource type="PackedScene" path="res://scenes/brick_platform.tscn" id="platform"]
 [ext_resource type="PackedScene" uid="uid://13lr178hln2s" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" uid="uid://dq68p1rpu4s1w" path="res://scenes/spikes.tscn" id="spikes"]
 
@@ -218,12 +218,5 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 20
 text = "Level 6 - Security Lockdown"
 
-[node name="Hint" type="Label" parent="HUD" unique_id=647492132]
-offset_left = 17.0
-offset_top = 68.0
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 16
-text = "Avoid water. Wait for fire and spray to stop. Collect the key and escape.
-Arrows: move  |  Space / Up: jump  |  Hold Z: look around"
 
 [node name="LivesDisplay" parent="HUD" unique_id=118545800 instance=ExtResource("lives_display")]

@@ -1,3 +1,4 @@
+@tool
 extends Sprite2D
 
 # Match each existing collision shape without changing the platform's physics.
@@ -5,6 +6,13 @@ var platform_width: float = 64.0
 var brick_width: float = 16.0
 
 func _ready():
+	_fit_platform()
+
+func _process(_delta):
+	if Engine.is_editor_hint():
+		_fit_platform()
+
+func _fit_platform():
 	var collision := get_parent().get_node("CollisionShape2D") as CollisionShape2D
 	var rectangle := collision.shape as RectangleShape2D
 	platform_width = rectangle.size.x
