@@ -39,11 +39,11 @@ scale = Vector2(2.5, 1)
 
 [node name="Platform2" parent="World/Platforms" instance=ExtResource("platform")]
 position = Vector2(256, 288)
-scale = Vector2(1.5, 1)
+scale = Vector2(1.25, 1)
 
 [node name="Platform3" parent="World/Platforms" instance=ExtResource("platform")]
 position = Vector2(400, 248)
-scale = Vector2(1.5, 1)
+scale = Vector2(1.25, 1)
 
 [node name="Platform4" parent="World/Platforms" instance=ExtResource("platform")]
 position = Vector2(544, 208)
@@ -57,22 +57,32 @@ scale = Vector2(1.5, 1)
 position = Vector2(832, 208)
 scale = Vector2(1.5, 1)
 
-[node name="Platform7" parent="World/Platforms" instance=ExtResource("platform")]
-position = Vector2(976, 248)
-scale = Vector2(1.5, 1)
+[node name="MovingPlatform1" parent="World/Platforms" instance=ExtResource("moving")]
+position = Vector2(944, 248)
+script = ExtResource("motion")
+travel = Vector2(96, 0)
+duration = 5.0
 
 [node name="Platform8" parent="World/Platforms" instance=ExtResource("platform")]
-position = Vector2(1120, 288)
+position = Vector2(1168, 288)
 scale = Vector2(1.5, 1)
 
 [node name="Platform9" parent="World/Platforms" instance=ExtResource("platform")]
-position = Vector2(1296, 320)
+position = Vector2(1344, 320)
 scale = Vector2(3.0, 1)
 
 [node name="Hazards" type="Node2D" parent="."]
 
 [node name="Spikes1" parent="Hazards" instance=ExtResource("spikes")]
 position = Vector2(540, 200)
+
+[node name="ExitLaser" parent="Hazards" instance=ExtResource("laser")]
+position = Vector2(1312, 214)
+length = 96.0
+warn_time = 1.0
+on_time = 1.0
+off_time = 2.2
+start_delay = 1.0
 
 [node name="Pickups" type="Node2D" parent="."]
 
@@ -94,17 +104,17 @@ position = Vector2(664, 136)
 [node name="Money5" parent="Pickups" instance=ExtResource("money")]
 position = Vector2(808, 176)
 
-[node name="Money6" parent="Pickups" instance=ExtResource("money")]
-position = Vector2(952, 216)
+[node name="Money6" parent="World/Platforms/MovingPlatform1" instance=ExtResource("money")]
+position = Vector2(8, -32)
 
 [node name="Money7" parent="Pickups" instance=ExtResource("money")]
-position = Vector2(1096, 256)
+position = Vector2(1144, 256)
 
 [node name="Money8" parent="Pickups" instance=ExtResource("money")]
-position = Vector2(1272, 288)
+position = Vector2(1320, 288)
 
 [node name="Exitdoor" parent="." instance=ExtResource("door")]
-position = Vector2(1330, 283)
+position = Vector2(1378, 283)
 
 [node name="player" parent="." instance=ExtResource("player")]
 position = Vector2(48, 290)
