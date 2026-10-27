@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://5fpu4btd2mu8" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="Texture2D" uid="uid://dudaw0r10aawg" path="res://assets/sprites/xcape logo/xcape_logo.png" id="2_ekxnf"]
 
-[ext_resource type="Script" path="res://scripts/lives_label.gd" id="lives_label"]
+[ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
 
 [sub_resource type="StyleBoxFlat" id="HowPanelStyle"]
 content_margin_left = 24.0
@@ -130,7 +130,7 @@ Hold Z: zoom out to inspect the route ahead. Release Z to return to the normal v
 Touch the golden key to collect it. Each new level needs its own key.
 Touch spinning gold coins to collect them. Each coin is worth 100 points, shown in the Score counter. For example, 5 coins earn 500 points. Coins are optional; the key is required to escape.
 Your score accumulates across levels. Completing a level carries your points into the next level. Starting a new game resets the score to zero.
-You start each game with 3 lives, shown at the top right. Every death costs 1 life and exactly 500 points. Your score can go below zero. Lives carry between levels and are not refilled when you complete a level. Each new level and retry requires you to collect its golden key again.
+You start each game with 3 lives, shown as three player faces at the top right. A face dims each time you lose a life. Every death costs 1 life and exactly 500 points. Your score can go below zero. Lives carry between levels and are not refilled when you complete a level. Each new level and retry requires you to collect its golden key again.
 
 [b]PLATFORMS AND JUMPS[/b]
 Line up your jumps and aim for the middle of each landing. Ride moving platforms across wide gaps, then jump onto solid ground. Wait in a safe place if a platform is too far away.
@@ -158,19 +158,4 @@ custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "Back"
 
-[node name="LivesLabel" type="Label" parent="."]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -210.0
-offset_top = 8.0
-offset_right = -18.0
-offset_bottom = 42.0
-grow_horizontal = 0
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 24
-text = "Lives: 3 / 3"
-horizontal_alignment = 2
-script = ExtResource("lives_label")
+[node name="LivesDisplay" parent="." instance=ExtResource("lives_display")]

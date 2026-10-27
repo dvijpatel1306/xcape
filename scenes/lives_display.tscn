@@ -1,0 +1,69 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/lives_label.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/Free 3 Cyberpunk Sprites Pixel Art/1 Biker/Biker_idle.png" id="player_idle"]
+
+[sub_resource type="AtlasTexture" id="PlayerFace"]
+atlas = ExtResource("player_idle")
+region = Rect2(9, 14, 12, 14)
+
+[sub_resource type="StyleBoxFlat" id="Backdrop"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.06, 0.10, 0.13, 0.90)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.83, 0.50, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[node name="LivesDisplay" type="PanelContainer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -158.0
+offset_top = 8.0
+offset_right = -18.0
+offset_bottom = 62.0
+grow_horizontal = 0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("Backdrop")
+script = ExtResource("script")
+
+[node name="Faces" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Face1" type="TextureRect" parent="Faces"]
+custom_minimum_size = Vector2(36, 42)
+layout_mode = 2
+mouse_filter = 2
+texture_filter = 1
+texture = SubResource("PlayerFace")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Face2" type="TextureRect" parent="Faces"]
+custom_minimum_size = Vector2(36, 42)
+layout_mode = 2
+mouse_filter = 2
+texture_filter = 1
+texture = SubResource("PlayerFace")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Face3" type="TextureRect" parent="Faces"]
+custom_minimum_size = Vector2(36, 42)
+layout_mode = 2
+mouse_filter = 2
+texture_filter = 1
+texture = SubResource("PlayerFace")
+expand_mode = 1
+stretch_mode = 5

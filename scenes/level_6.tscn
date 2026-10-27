@@ -1,172 +1,154 @@
-[gd_scene format=3]
-
-[ext_resource type="Texture2D" path="res://assets/backgrounds/level_6_nature.png" id="nature"]
+[gd_scene format=3 uid="uid://fw0ilnudo3gm"]
 
 [ext_resource type="Script" uid="uid://dlvpxtu3n4nxd" path="res://scripts/background.gd" id="3_5newe"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
-[ext_resource type="PackedScene" path="res://scenes/platformlong.tscn" id="platform"]
-[ext_resource type="PackedScene" path="res://scenes/movingplatform.tscn" id="moving"]
-[ext_resource type="PackedScene" path="res://scenes/key.tscn" id="key"]
-[ext_resource type="PackedScene" path="res://scenes/exitdoor.tscn" id="door"]
-[ext_resource type="PackedScene" path="res://scenes/money.tscn" id="money"]
-[ext_resource type="PackedScene" path="res://scenes/spikes.tscn" id="spikes"]
-[ext_resource type="PackedScene" path="res://scenes/laser.tscn" id="laser"]
-[ext_resource type="Script" path="res://scripts/cash_label.gd" id="cash"]
-[ext_resource type="Script" path="res://scripts/camera_2d.gd" id="camera"]
-[ext_resource type="Script" path="res://scripts/platform_motion.gd" id="motion"]
-
-
-[ext_resource type="Script" path="res://scripts/brick_platform_visual.gd" id="brick_visual"]
-
+[ext_resource type="Script" uid="uid://dqv73jtb666ox" path="res://scripts/camera_2d.gd" id="camera"]
+[ext_resource type="Script" uid="uid://m3o2ii3ko58j" path="res://scripts/cash_label.gd" id="cash"]
+[ext_resource type="PackedScene" uid="uid://cb5dm7pi7ds2v" path="res://scenes/exitdoor.tscn" id="door"]
 [ext_resource type="PackedScene" path="res://scenes/element_hazard.tscn" id="element_hazard"]
+[ext_resource type="PackedScene" uid="uid://dy2oa7gf52yyu" path="res://scenes/key.tscn" id="key"]
+[ext_resource type="PackedScene" uid="uid://dk8uydvnstrcf" path="res://scenes/laser.tscn" id="laser"]
+[ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
+[ext_resource type="PackedScene" uid="uid://cxkr34tno8v4q" path="res://scenes/money.tscn" id="money"]
+[ext_resource type="Script" uid="uid://drguqmu02ovs7" path="res://scripts/platform_motion.gd" id="motion"]
+[ext_resource type="PackedScene" uid="uid://dq0qycehc75la" path="res://scenes/movingplatform.tscn" id="moving"]
+[ext_resource type="Texture2D" uid="uid://vl8jys85fux5" path="res://assets/backgrounds/level_6_nature.png" id="nature"]
+[ext_resource type="PackedScene" uid="uid://djjef3ub5bq4q" path="res://scenes/platformlong.tscn" id="platform"]
+[ext_resource type="PackedScene" uid="uid://13lr178hln2s" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" uid="uid://dq68p1rpu4s1w" path="res://scenes/spikes.tscn" id="spikes"]
 
-[ext_resource type="Script" path="res://scripts/lives_label.gd" id="lives_label"]
+[node name="Level6" type="Node2D" unique_id=627128360]
 
-[node name="Level6" type="Node2D"]
-
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=1785691256]
 layer = -1
 script = ExtResource("3_5newe")
 
-[node name="NatureLandscape" type="Sprite2D" parent="Background"]
+[node name="NatureLandscape" type="Sprite2D" parent="Background" unique_id=2122243857]
 texture_filter = 1
-position = Vector2(576, 324)
+position = Vector2(709, 399.75)
+scale = Vector2(0.84090906, 0.83900106)
 texture = ExtResource("nature")
 
-[node name="World" type="Node2D" parent="."]
+[node name="World" type="Node2D" parent="." unique_id=1755904573]
 
-[node name="Platforms" type="Node2D" parent="World"]
+[node name="Platforms" type="Node2D" parent="World" unique_id=530460714]
 
-[node name="Platform1" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform1" parent="World/Platforms" unique_id=243289902 instance=ExtResource("platform")]
 position = Vector2(80, 320)
 scale = Vector2(2.5, 1)
 
-[node name="Platform2" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform2" parent="World/Platforms" unique_id=769754872 instance=ExtResource("platform")]
 position = Vector2(240, 280)
-scale = Vector2(1.0, 1)
 
-[node name="Platform3" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform3" parent="World/Platforms" unique_id=1510160951 instance=ExtResource("platform")]
 position = Vector2(368, 240)
-scale = Vector2(1.0, 1)
 
-[node name="Platform4" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform4" parent="World/Platforms" unique_id=1794081756 instance=ExtResource("platform")]
 position = Vector2(560, 240)
-scale = Vector2(3.0, 1)
+scale = Vector2(3, 1)
 
-[node name="Platform5" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform5" parent="World/Platforms" unique_id=699135500 instance=ExtResource("platform")]
 position = Vector2(976, 240)
 scale = Vector2(2.5, 1)
 
-[node name="Platform6" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform6" parent="World/Platforms" unique_id=755294668 instance=ExtResource("platform")]
 position = Vector2(1384, 208)
 scale = Vector2(2.5, 1)
 
-[node name="Platform7" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform7" parent="World/Platforms" unique_id=267840945 instance=ExtResource("platform")]
 position = Vector2(1560, 176)
 scale = Vector2(1.5, 1)
 
-[node name="Platform8" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform8" parent="World/Platforms" unique_id=1717097673 instance=ExtResource("platform")]
 position = Vector2(1712, 208)
-scale = Vector2(2.0, 1)
+scale = Vector2(2, 1)
 
-[node name="Platform9" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform9" parent="World/Platforms" unique_id=756234661 instance=ExtResource("platform")]
 position = Vector2(1960, 208)
-scale = Vector2(4.0, 1)
+scale = Vector2(4, 1)
 
-[node name="MovingPlatform1" parent="World/Platforms" instance=ExtResource("moving")]
+[node name="MovingPlatform1" parent="World/Platforms" unique_id=682848014 instance=ExtResource("moving")]
 position = Vector2(672, 240)
 scale = Vector2(1.5, 1)
 script = ExtResource("motion")
 travel = Vector2(208, 0)
 duration = 4.8
 
-[node name="MovingPlatform2" parent="World/Platforms" instance=ExtResource("moving")]
+[node name="MovingPlatform2" parent="World/Platforms" unique_id=631774306 instance=ExtResource("moving")]
 position = Vector2(1080, 240)
 scale = Vector2(1.5, 1)
 script = ExtResource("motion")
 travel = Vector2(208, 0)
 duration = 4.4
 
-[node name="Hazards" type="Node2D" parent="."]
+[node name="Hazards" type="Node2D" parent="." unique_id=451150287]
 
-[node name="Laser1" parent="Hazards" instance=ExtResource("laser")]
+[node name="Laser1" parent="Hazards" unique_id=920947268 instance=ExtResource("laser")]
 position = Vector2(536, 134)
-length = 96.0
 warn_time = 0.7
-on_time = 1.5
 off_time = 1.6
-start_delay = 0.0
 
-[node name="Laser2" parent="Hazards" instance=ExtResource("laser")]
+[node name="Laser2" parent="Hazards" unique_id=928065161 instance=ExtResource("laser")]
 position = Vector2(600, 134)
-length = 96.0
 warn_time = 0.7
-on_time = 1.5
 off_time = 1.6
 start_delay = 1.0
 
-[node name="Laser3" parent="Hazards" instance=ExtResource("laser")]
+[node name="Laser3" parent="Hazards" unique_id=179333897 instance=ExtResource("laser")]
 position = Vector2(960, 134)
-length = 96.0
 warn_time = 0.7
-on_time = 1.5
 off_time = 1.6
 start_delay = 0.5
 
-[node name="Laser4" parent="Hazards" instance=ExtResource("laser")]
+[node name="Laser4" parent="Hazards" unique_id=1959358577 instance=ExtResource("laser")]
 position = Vector2(1904, 102)
-length = 96.0
 warn_time = 0.7
-on_time = 1.5
 off_time = 1.6
 start_delay = 1.5
 
-[node name="Spikes1" parent="Hazards" instance=ExtResource("spikes")]
+[node name="Spikes1" parent="Hazards" unique_id=480989000 instance=ExtResource("spikes")]
 position = Vector2(1980, 200)
 
-[node name="FireVent1" parent="Hazards" instance=ExtResource("element_hazard")]
+[node name="FireVent1" parent="Hazards" unique_id=1573810317 instance=ExtResource("element_hazard")]
 position = Vector2(368, 237)
 width = 20.0
 height = 32.0
-phase_offset = 0.0
 
-[node name="FireVent2" parent="Hazards" instance=ExtResource("element_hazard")]
+[node name="FireVent2" parent="Hazards" unique_id=1480678958 instance=ExtResource("element_hazard")]
 position = Vector2(1384, 205)
 width = 30.0
-height = 36.0
 phase_offset = 1.0
 
-[node name="FireVent3" parent="Hazards" instance=ExtResource("element_hazard")]
+[node name="FireVent3" parent="Hazards" unique_id=85279459 instance=ExtResource("element_hazard")]
 position = Vector2(1736, 205)
 width = 26.0
 height = 32.0
 phase_offset = 2.0
 
-[node name="WaterPool1" parent="Hazards" instance=ExtResource("element_hazard")]
+[node name="WaterPool1" parent="Hazards" unique_id=1996886776 instance=ExtResource("element_hazard")]
 position = Vector2(184, 344)
 kind = 1
 width = 48.0
 height = 96.0
 
-[node name="WaterPool2" parent="Hazards" instance=ExtResource("element_hazard")]
+[node name="WaterPool2" parent="Hazards" unique_id=751718868 instance=ExtResource("element_hazard")]
 position = Vector2(774, 300)
 kind = 1
 width = 260.0
 height = 140.0
 
-[node name="WaterPool3" parent="Hazards" instance=ExtResource("element_hazard")]
+[node name="WaterPool3" parent="Hazards" unique_id=1310995814 instance=ExtResource("element_hazard")]
 position = Vector2(1182, 300)
 kind = 1
 width = 244.0
 height = 140.0
 
-[node name="WaterPool4" parent="Hazards" instance=ExtResource("element_hazard")]
+[node name="WaterPool4" parent="Hazards" unique_id=29484685 instance=ExtResource("element_hazard")]
 position = Vector2(1804, 264)
 kind = 1
 width = 56.0
 height = 120.0
 
-[node name="WaterJet" parent="Hazards" instance=ExtResource("element_hazard")]
+[node name="WaterJet" parent="Hazards" unique_id=931572196 instance=ExtResource("element_hazard")]
 position = Vector2(1192, 260)
 kind = 2
 width = 24.0
@@ -176,119 +158,72 @@ warning_time = 0.9
 active_time = 1.1
 phase_offset = 0.6
 
-[node name="Pickups" type="Node2D" parent="."]
+[node name="Pickups" type="Node2D" parent="." unique_id=285458686]
 
-[node name="Key" parent="Pickups" instance=ExtResource("key")]
+[node name="Key" parent="Pickups" unique_id=1854628164 instance=ExtResource("key")]
 position = Vector2(1560, 136)
 
-[node name="Money1" parent="Pickups" instance=ExtResource("money")]
+[node name="Money1" parent="Pickups" unique_id=336283356 instance=ExtResource("money")]
 position = Vector2(240, 248)
 
-[node name="Money2" parent="Pickups" instance=ExtResource("money")]
+[node name="Money2" parent="Pickups" unique_id=403609680 instance=ExtResource("money")]
 position = Vector2(368, 208)
 
-[node name="Money3" parent="Pickups" instance=ExtResource("money")]
+[node name="Money3" parent="Pickups" unique_id=1346353786 instance=ExtResource("money")]
 position = Vector2(504, 208)
 
-[node name="Money4" parent="Pickups" instance=ExtResource("money")]
+[node name="Money4" parent="Pickups" unique_id=676251559 instance=ExtResource("money")]
 position = Vector2(632, 208)
 
-[node name="Money5" parent="Pickups" instance=ExtResource("money")]
+[node name="Money5" parent="Pickups" unique_id=2053314833 instance=ExtResource("money")]
 position = Vector2(1008, 208)
 
-[node name="Money6" parent="Pickups" instance=ExtResource("money")]
+[node name="Money6" parent="Pickups" unique_id=1881073136 instance=ExtResource("money")]
 position = Vector2(1384, 176)
 
-[node name="Money7" parent="Pickups" instance=ExtResource("money")]
+[node name="Money7" parent="Pickups" unique_id=23451140 instance=ExtResource("money")]
 position = Vector2(1560, 144)
 
-[node name="Money8" parent="Pickups" instance=ExtResource("money")]
+[node name="Money8" parent="Pickups" unique_id=1017869264 instance=ExtResource("money")]
 position = Vector2(1712, 176)
 
-[node name="Money9" parent="Pickups" instance=ExtResource("money")]
+[node name="Money9" parent="Pickups" unique_id=96907240 instance=ExtResource("money")]
 position = Vector2(1952, 160)
 
-[node name="Exitdoor" parent="." instance=ExtResource("door")]
+[node name="Exitdoor" parent="." unique_id=386021871 instance=ExtResource("door")]
 position = Vector2(2056, 171)
 
-[node name="player" parent="." instance=ExtResource("player")]
+[node name="player" parent="." unique_id=1068467545 instance=ExtResource("player")]
 position = Vector2(48, 290)
 
-[node name="Camera2D" type="Camera2D" parent="player"]
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=540421925]
 position = Vector2(40, -60)
 zoom = Vector2(1.75, 1.75)
 position_smoothing_enabled = true
 script = ExtResource("camera")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=362239346]
 
-[node name="CashLabel" type="Label" parent="HUD"]
+[node name="CashLabel" type="Label" parent="HUD" unique_id=1604430515]
 offset_left = 17.0
 offset_top = 5.0
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 24
 script = ExtResource("cash")
 
-[node name="LevelLabel" type="Label" parent="HUD"]
+[node name="LevelLabel" type="Label" parent="HUD" unique_id=1679903935]
 offset_left = 17.0
 offset_top = 40.0
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 20
 text = "Level 6 - Security Lockdown"
 
-[node name="Hint" type="Label" parent="HUD"]
+[node name="Hint" type="Label" parent="HUD" unique_id=647492132]
 offset_left = 17.0
 offset_top = 68.0
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 16
-text = "Avoid water. Wait for fire and spray to stop. Collect the key and escape.\nArrows: move  |  Space / Up: jump  |  Hold Z: look around"
+text = "Avoid water. Wait for fire and spray to stop. Collect the key and escape.
+Arrows: move  |  Space / Up: jump  |  Hold Z: look around"
 
-[node name="Sprite2D" parent="World/Platforms/Platform1" index="0"]
-script = ExtResource("brick_visual")
-
-[node name="Sprite2D" parent="World/Platforms/Platform2" index="0"]
-script = ExtResource("brick_visual")
-
-[node name="Sprite2D" parent="World/Platforms/Platform3" index="0"]
-script = ExtResource("brick_visual")
-
-[node name="Sprite2D" parent="World/Platforms/Platform4" index="0"]
-script = ExtResource("brick_visual")
-
-[node name="Sprite2D" parent="World/Platforms/Platform5" index="0"]
-script = ExtResource("brick_visual")
-
-[node name="Sprite2D" parent="World/Platforms/Platform6" index="0"]
-script = ExtResource("brick_visual")
-
-[node name="Sprite2D" parent="World/Platforms/Platform7" index="0"]
-script = ExtResource("brick_visual")
-
-[node name="Sprite2D" parent="World/Platforms/Platform8" index="0"]
-script = ExtResource("brick_visual")
-
-[node name="Sprite2D" parent="World/Platforms/Platform9" index="0"]
-script = ExtResource("brick_visual")
-
-[node name="Sprite2D" parent="World/Platforms/MovingPlatform1" index="0"]
-script = ExtResource("brick_visual")
-
-[node name="Sprite2D" parent="World/Platforms/MovingPlatform2" index="0"]
-script = ExtResource("brick_visual")
-
-[node name="LivesLabel" type="Label" parent="HUD"]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -210.0
-offset_top = 8.0
-offset_right = -18.0
-offset_bottom = 42.0
-grow_horizontal = 0
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 24
-text = "Lives: 3 / 3"
-horizontal_alignment = 2
-script = ExtResource("lives_label")
+[node name="LivesDisplay" parent="HUD" unique_id=118545800 instance=ExtResource("lives_display")]
