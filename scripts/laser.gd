@@ -5,11 +5,17 @@ extends Area2D
 @export var on_time = 1.5
 @export var off_time = 1.5
 @export var start_delay = 0.0
+@export var hear_distance = 300.0   # how close you need to be to hear it
+
+var warn_sound
+var zap_sound
 
 func _ready():
 	body_entered.connect(_on_body_entered)
+	warn_sound = make_sound("warn", -4.0)
+	zap_sound = make_sound("laser", -2.0)
 	$Beam.scale.y = length / 32.0
-	$Impact.position = Vector2(0, 8 + length)
+	$Impact.position = Vector2(0, 8 + length - 4)
 	var shape = RectangleShape2D.new()
 	shape.size = Vector2(8, length)
 	$CollisionShape2D.shape = shape
@@ -29,6 +35,16 @@ func _ready():
 		set_state("off")
 		await get_tree().create_timer(off_time).timeout
 
+func make_sound(sound_name, volume):
+	var p = AudioStreamPlayer2D.new()
+	p.stream = Sound.streams.get(sound_name)
+	p.volume_db = volume
+	p.max_distance = hear_distance
+	p.attenuation = 2.0
+	p.position = Vector2(0, 8 + length / 2.0)   # sound comes from the middle of the beam
+	add_child(p)
+	return p
+
 func set_state(s):
 	$Emitter.play(s)
 	$Beam.visible = (s != "off")
@@ -37,6 +53,9 @@ func set_state(s):
 	$Impact.visible = (s == "on")
 	if s == "on":
 		$Impact.play()
+		zap_sound.play()
+	elif s == "warn":
+		warn_sound.play()
 	$CollisionShape2D.set_deferred("disabled", s != "on")
 
 func _on_body_entered(body):

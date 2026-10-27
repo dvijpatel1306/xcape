@@ -11,8 +11,9 @@ func _on_body_entered(body):
 		return
 	if GameState.has_key:
 		opening = true
+		Sound.play("clear")
 		$AnimatedSprite2D.play("open")
-		await $AnimatedSprite2D.animation_finished
+		await get_tree().create_timer(1.0).timeout
 		GameState.finish_level()
 	else:
 		show_locked()

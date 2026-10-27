@@ -7,16 +7,15 @@ var has_key = false
 var cash = 0
 var deaths = 0
 
-
-func reset_run():
-	has_key = false
-	cash = 0
-
 func start_game():
 	has_key = false
 	cash = 0
 	deaths = 0
 	get_tree().call_deferred("change_scene_to_file", LEVEL)
+
+func reset_run():
+	has_key = false
+	cash = 0
 
 func finish_level():
 	has_key = false

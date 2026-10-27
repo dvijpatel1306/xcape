@@ -9,12 +9,9 @@ const STEP_HEIGHT = 18.0   # one 16 pixel tile plus a little extra
 
 @onready var anim = $AnimatedSprite2D
 
-var spawn_position = Vector2.ZERO
 var is_dead = false
 
-
 func _ready():
-	spawn_position = global_position
 	anim.offset.x = SPRITE_SHIFT
 
 func _physics_process(delta):
@@ -33,6 +30,7 @@ func _physics_process(delta):
 	# jump with space bar or up arrow
 	if (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up")) and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		Sound.play("jump")
 
 	# left and right
 	var direction = Input.get_axis("ui_left", "ui_right")
@@ -48,14 +46,11 @@ func _physics_process(delta):
 	update_animation(direction)
 
 func try_step_up(direction, delta):
-	# only walk up steps while standing on the ground
 	if not is_on_floor():
 		return
 	var forward = Vector2(direction * SPEED * delta, 0)
-	# nothing in the way, no step needed
 	if not test_move(global_transform, forward):
 		return
-	# something blocks us, so check if lifting up clears it
 	var up = Vector2(0, -STEP_HEIGHT)
 	if test_move(global_transform, up):
 		return
@@ -75,6 +70,7 @@ func die(play_animation = true):
 	if is_dead:
 		return
 	is_dead = true
+	Sound.play("death")
 	GameState.deaths += 1
 	velocity = Vector2.ZERO
 

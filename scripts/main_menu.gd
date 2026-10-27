@@ -7,13 +7,17 @@ func _ready():
 	$HowPanel/VBox/BackButton.pressed.connect(_on_back)
 
 func _on_start():
+	Sound.play("click")
 	GameState.start_game()
 
 func _on_how():
+	Sound.play("click")
 	$HowPanel.visible = true
 
 func _on_back():
+	Sound.play("click")
 	$HowPanel.visible = false
 
 func _on_quit():
+	Sound.play("click")
 	get_tree().quit()
