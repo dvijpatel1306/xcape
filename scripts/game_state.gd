@@ -1,6 +1,6 @@
 extends Node
 
-const LEVEL = "res://scenes/game.tscn"
+const LEVEL = "res://scenes/level_1.tscn"
 const LEVELS = [
 	LEVEL,
 	"res://scenes/level_2.tscn",
