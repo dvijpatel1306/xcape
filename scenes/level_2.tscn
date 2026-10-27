@@ -157,8 +157,9 @@ position = Vector2(1424, 290)
 [node name="EnergyDisplay" parent="HUD" instance=ExtResource("energy_display")]
 
 [node name="EntranceStairs" parent="World/Platforms" instance=ExtResource("stairs")]
-position = Vector2(160, 317)
+position = Vector2(172, 317)
+scale = Vector2(0.5, 1)
 
 [node name="UpperStairs" parent="World/Platforms" instance=ExtResource("stairs")]
-position = Vector2(296, 285)
-scale = Vector2(1, 1.25)
+position = Vector2(312, 285)
+scale = Vector2(0.5, 1.25)
