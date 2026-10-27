@@ -1,10 +1,14 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bkhsf7mmqbx6s"]
 
-[ext_resource type="Script" path="res://scripts/element_hazard.gd" id="hazard"]
+[ext_resource type="Script" uid="uid://dh68h14yfa1m7" path="res://scripts/element_hazard.gd" id="hazard"]
 
-[node name="ElementHazard" type="Area2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_counx"]
+size = Vector2(28, 36)
+
+[node name="ElementHazard" type="Area2D" unique_id=443483622]
 collision_layer = 0
-collision_mask = 1
 script = ExtResource("hazard")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=923627889]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_counx")

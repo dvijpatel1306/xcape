@@ -14,7 +14,7 @@ const GAME_OVER = "res://scenes/game_over.tscn"
 const COIN_POINTS = 100
 const STARTING_LIVES = 3
 const DEATH_PENALTY = 500
-const EXTRA_LIFE_SCORE = 5000
+const EXTRA_LIFE_SCORE = 10000
 
 var current_level = 0
 var has_key = false

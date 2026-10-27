@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://5fpu4btd2mu8" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="Texture2D" uid="uid://dudaw0r10aawg" path="res://assets/sprites/xcape logo/xcape_logo.png" id="2_ekxnf"]
-
 [ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
 
 [sub_resource type="StyleBoxFlat" id="HowPanelStyle"]
@@ -18,8 +17,8 @@ border_width_bottom = 2
 border_color = Color(0.4, 0.75, 0.68, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
-corner_radius_bottom_left = 12
 corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="MainMenu" type="Control" unique_id=1842414515]
 layout_mode = 3
@@ -62,7 +61,6 @@ texture = ExtResource("2_ekxnf")
 expand_mode = 1
 stretch_mode = 5
 
-
 [node name="StartButton" type="Button" parent="VBox" unique_id=1366878641]
 custom_minimum_size = Vector2(220, 44)
 layout_mode = 2
@@ -81,6 +79,7 @@ text = "Quit"
 [node name="HowPanel" type="PanelContainer" parent="." unique_id=148412306]
 visible = false
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.06
 anchor_top = 0.06
 anchor_right = 0.94
@@ -93,13 +92,13 @@ theme_override_styles/panel = SubResource("HowPanelStyle")
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Title" type="Label" parent="HowPanel/VBox"]
+[node name="Title" type="Label" parent="HowPanel/VBox" unique_id=1046813281]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84, 0.43, 1)
 theme_override_font_sizes/font_size = 28
 text = "HOW TO PLAY"
 
-[node name="Scroll" type="ScrollContainer" parent="HowPanel/VBox"]
+[node name="Scroll" type="ScrollContainer" parent="HowPanel/VBox" unique_id=1598110953]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
@@ -110,8 +109,6 @@ size_flags_horizontal = 3
 theme_override_font_sizes/normal_font_size = 18
 theme_override_font_sizes/bold_font_size = 20
 bbcode_enabled = true
-fit_content = true
-scroll_active = false
 text = "[b]YOUR MISSION[/b]
 Escape through six increasingly difficult levels. Find the golden key in each level, then touch the exit door to open it and continue. The door stays locked until you have the key. Completing Level 6 returns you to the main menu.
 
@@ -125,7 +122,7 @@ Hold Z: zoom out to inspect the route ahead. Release Z to return to the normal v
 Touch the golden key to collect it. Each new level needs its own key.
 Touch spinning gold coins to collect them. Each coin is worth 100 points, shown in the Score counter. For example, 5 coins earn 500 points. Coins are optional; the key is required to escape. Each level offers more coins than the last, from 24 in Level 1 to 64 in Level 6. Look for high coin arcs, narrow bonus ledges, moving-platform rewards, and timed hazard crossings. These optional routes offer more points at greater risk.
 Your score accumulates across levels. Completing a level carries your points into the next level. Starting a new game resets the score to zero.
-You start each game with 3 lives, shown as three player faces at the top right. A face dims each time you lose a life. Every death costs 1 life and exactly 500 points. Your score can go below zero. Lives carry between levels. Reaching 5,000 points earns an extra life, with another at 10,000, 15,000, and every further 5,000-point milestone. Each milestone rewards only once per game, even if a death penalty lowers your score and you reach it again. Extra lives appear as additional player faces. Each new level and retry requires you to collect its golden key again.
+You start each game with 3 lives, shown as three player faces at the top right. A face dims each time you lose a life. Every death costs 1 life and exactly 500 points. Your score can go below zero. Lives carry between levels. Reaching 10,000 points earns an extra life, with another at 20,000, 30,000, and every further 10,000-point milestone. Each milestone rewards only once per game, even if a death penalty lowers your score and you reach it again. Extra lives appear as additional player faces. Each new level and retry requires you to collect its golden key again.
 
 [b]PLATFORMS AND JUMPS[/b]
 Line up your jumps and aim for the middle of each landing. Ride moving platforms across wide gaps, then jump onto solid ground. Wait in a safe place if a platform is too far away.
@@ -155,10 +152,21 @@ When all your lives, including any bonus lives, are lost, the Game Over screen s
 Use Z to plan your next few jumps. Watch a full hazard cycle before moving. Pause on safe platforms between obstacles, and focus on reaching the exit before chasing risky coins. There is no countdown timer.
 
 Scroll to read all instructions. Select Back or press Escape to return to the menu."
+fit_content = true
+scroll_active = false
 
 [node name="BackButton" type="Button" parent="HowPanel/VBox" unique_id=398539140]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "Back"
 
-[node name="LivesDisplay" parent="." instance=ExtResource("lives_display")]
+[node name="LivesDisplay" parent="." unique_id=1048170911 instance=ExtResource("lives_display")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 140.0
+offset_bottom = 54.0
+grow_horizontal = 1

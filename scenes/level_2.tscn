@@ -1,271 +1,260 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cqr0pe18spww1"]
 
 [ext_resource type="Script" uid="uid://dlvpxtu3n4nxd" path="res://scripts/background.gd" id="3_5newe"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
-[ext_resource type="PackedScene" path="res://scenes/wood_platform.tscn" id="platform"]
-[ext_resource type="PackedScene" path="res://scenes/wood_moving_platform.tscn" id="moving"]
-[ext_resource type="PackedScene" path="res://scenes/key.tscn" id="key"]
-[ext_resource type="PackedScene" path="res://scenes/exitdoor.tscn" id="door"]
-[ext_resource type="PackedScene" path="res://scenes/money.tscn" id="money"]
-[ext_resource type="PackedScene" path="res://scenes/spikes.tscn" id="spikes"]
-[ext_resource type="PackedScene" path="res://scenes/laser.tscn" id="laser"]
-[ext_resource type="Script" path="res://scripts/cash_label.gd" id="cash"]
-[ext_resource type="Script" path="res://scripts/camera_2d.gd" id="camera"]
-[ext_resource type="Script" path="res://scripts/platform_motion.gd" id="motion"]
-
-[ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
-
-[ext_resource type="Texture2D" path="res://assets/backgrounds/level_2_jail_corridor.png" id="jail_corridor"]
-
-[ext_resource type="PackedScene" path="res://scenes/security_guard.tscn" id="guard"]
-
+[ext_resource type="PackedScene" path="res://scenes/wood_platform.tscn" id="bonus_platform"]
+[ext_resource type="Script" uid="uid://dqv73jtb666ox" path="res://scripts/camera_2d.gd" id="camera"]
+[ext_resource type="Script" uid="uid://m3o2ii3ko58j" path="res://scripts/cash_label.gd" id="cash"]
+[ext_resource type="PackedScene" uid="uid://cb5dm7pi7ds2v" path="res://scenes/exitdoor.tscn" id="door"]
 [ext_resource type="PackedScene" path="res://scenes/energy_display.tscn" id="energy_display"]
-
+[ext_resource type="PackedScene" path="res://scenes/energy_pickup.tscn" id="energy_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/security_guard.tscn" id="guard"]
+[ext_resource type="Texture2D" uid="uid://bpgip0hhw4rs8" path="res://assets/backgrounds/level_2_jail_corridor.png" id="jail_corridor"]
+[ext_resource type="PackedScene" uid="uid://dy2oa7gf52yyu" path="res://scenes/key.tscn" id="key"]
+[ext_resource type="PackedScene" uid="uid://dk8uydvnstrcf" path="res://scenes/laser.tscn" id="laser"]
+[ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
+[ext_resource type="PackedScene" uid="uid://cxkr34tno8v4q" path="res://scenes/money.tscn" id="money"]
+[ext_resource type="Script" uid="uid://drguqmu02ovs7" path="res://scripts/platform_motion.gd" id="motion"]
+[ext_resource type="PackedScene" path="res://scenes/wood_moving_platform.tscn" id="moving"]
+[ext_resource type="PackedScene" uid="uid://13lr178hln2s" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" uid="uid://dq68p1rpu4s1w" path="res://scenes/spikes.tscn" id="spikes"]
 [ext_resource type="PackedScene" path="res://scenes/prison_stairs.tscn" id="stairs"]
 
-[ext_resource type="PackedScene" path="res://scenes/energy_pickup.tscn" id="energy_pickup"]
+[node name="Level2" type="Node2D" unique_id=2122856332]
 
-[ext_resource type="PackedScene" path="res://scenes/wood_platform.tscn" id="bonus_platform"]
-
-[node name="Level2" type="Node2D"]
-
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=265541387]
 layer = -1
 script = ExtResource("3_5newe")
 
-[node name="JailCorridor" type="Sprite2D" parent="Background"]
+[node name="JailCorridor" type="Sprite2D" parent="Background" unique_id=1828933145]
 texture_filter = 1
 position = Vector2(576, 324)
 scale = Vector2(0.689, 0.689)
 texture = ExtResource("jail_corridor")
 
-[node name="World" type="Node2D" parent="."]
+[node name="World" type="Node2D" parent="." unique_id=1710466523]
 
-[node name="Platforms" type="Node2D" parent="World"]
+[node name="Platforms" type="Node2D" parent="World" unique_id=1230826481]
 
-[node name="Platform1" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform1" parent="World/Platforms" unique_id=1330581956 instance=ExtResource("bonus_platform")]
 position = Vector2(80, 320)
 scale = Vector2(2.5, 1)
 
-[node name="Platform2" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform2" parent="World/Platforms" unique_id=1128206373 instance=ExtResource("bonus_platform")]
 position = Vector2(256, 288)
 scale = Vector2(1.25, 1)
 
-[node name="Platform3" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform3" parent="World/Platforms" unique_id=1070034573 instance=ExtResource("bonus_platform")]
 position = Vector2(400, 248)
 scale = Vector2(1.25, 1)
 
-[node name="Platform4" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="BonusCoins3" type="Node2D" parent="World/Platforms/Platform3" unique_id=991193348]
+position = Vector2(0.5, 0)
+scale = Vector2(0.8, 1)
+
+[node name="BonusCoin015" parent="World/Platforms/Platform3/BonusCoins3" unique_id=171205499 instance=ExtResource("money")]
+position = Vector2(-28, -32)
+
+[node name="BonusCoin016" parent="World/Platforms/Platform3/BonusCoins3" unique_id=1731013758 instance=ExtResource("money")]
+position = Vector2(-14, -63.113)
+
+[node name="BonusCoin017" parent="World/Platforms/Platform3/BonusCoins3" unique_id=1310757999 instance=ExtResource("money")]
+position = Vector2(0, -76)
+
+[node name="BonusCoin018" parent="World/Platforms/Platform3/BonusCoins3" unique_id=1194844206 instance=ExtResource("money")]
+position = Vector2(14, -63.113)
+
+[node name="BonusCoin019" parent="World/Platforms/Platform3/BonusCoins3" unique_id=1316007847 instance=ExtResource("money")]
+position = Vector2(28, -32)
+
+[node name="Platform4" parent="World/Platforms" unique_id=627703033 instance=ExtResource("bonus_platform")]
 position = Vector2(544, 208)
 scale = Vector2(1.5, 1)
 
-[node name="Platform5" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform5" parent="World/Platforms" unique_id=792369620 instance=ExtResource("bonus_platform")]
 position = Vector2(688, 168)
 scale = Vector2(1.5, 1)
 
-[node name="Platform6" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform6" parent="World/Platforms" unique_id=1168563209 instance=ExtResource("bonus_platform")]
 position = Vector2(832, 208)
 scale = Vector2(1.5, 1)
 
-[node name="MovingPlatform1" parent="World/Platforms" instance=ExtResource("moving")]
+[node name="MovingPlatform1" parent="World/Platforms" unique_id=1620131781 instance=ExtResource("moving")]
 position = Vector2(944, 248)
 script = ExtResource("motion")
 travel = Vector2(96, 0)
-duration = 5.0
 
-[node name="Platform8" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Money6" parent="World/Platforms/MovingPlatform1" unique_id=16802135 instance=ExtResource("money")]
+position = Vector2(8, -32)
+
+[node name="BonusCoins4" type="Node2D" parent="World/Platforms/MovingPlatform1" unique_id=352354178]
+position = Vector2(8, 0)
+
+[node name="BonusCoin020" parent="World/Platforms/MovingPlatform1/BonusCoins4" unique_id=972291447 instance=ExtResource("money")]
+position = Vector2(-28, -32)
+
+[node name="BonusCoin021" parent="World/Platforms/MovingPlatform1/BonusCoins4" unique_id=1164066283 instance=ExtResource("money")]
+position = Vector2(-14, -64.527)
+
+[node name="BonusCoin022" parent="World/Platforms/MovingPlatform1/BonusCoins4" unique_id=1534060044 instance=ExtResource("money")]
+position = Vector2(0, -78)
+
+[node name="BonusCoin023" parent="World/Platforms/MovingPlatform1/BonusCoins4" unique_id=894690671 instance=ExtResource("money")]
+position = Vector2(14, -64.527)
+
+[node name="BonusCoin024" parent="World/Platforms/MovingPlatform1/BonusCoins4" unique_id=814570768 instance=ExtResource("money")]
+position = Vector2(28, -32)
+
+[node name="Platform8" parent="World/Platforms" unique_id=88661780 instance=ExtResource("bonus_platform")]
 position = Vector2(1168, 288)
 scale = Vector2(1.5, 1)
 
-[node name="Platform9" parent="World/Platforms" instance=ExtResource("platform")]
+[node name="Platform9" parent="World/Platforms" unique_id=20315901 instance=ExtResource("bonus_platform")]
 position = Vector2(1408, 320)
-scale = Vector2(5.0, 1)
+scale = Vector2(5, 1)
 
-[node name="Hazards" type="Node2D" parent="."]
+[node name="EntranceStairs" parent="World/Platforms" unique_id=1085118471 instance=ExtResource("stairs")]
+position = Vector2(172, 317)
+scale = Vector2(0.5, 1)
 
-[node name="Spikes1" parent="Hazards" instance=ExtResource("spikes")]
+[node name="UpperStairs" parent="World/Platforms" unique_id=273161969 instance=ExtResource("stairs")]
+position = Vector2(312, 285)
+scale = Vector2(0.5, 1.25)
+
+[node name="BonusRoutes" type="Node2D" parent="World" unique_id=1399495123]
+
+[node name="BonusLedge1" parent="World/BonusRoutes" unique_id=985889442 instance=ExtResource("bonus_platform")]
+position = Vector2(888, 160)
+scale = Vector2(0.75, 1)
+
+[node name="BonusCoins1" type="Node2D" parent="World/BonusRoutes/BonusLedge1" unique_id=1325552550]
+position = Vector2(0.5, 0)
+scale = Vector2(1.3333334, 1)
+
+[node name="BonusCoin001" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" unique_id=456756726 instance=ExtResource("money")]
+position = Vector2(-28, -32)
+
+[node name="BonusCoin002" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" unique_id=586720328 instance=ExtResource("money")]
+position = Vector2(-18.667, -55)
+
+[node name="BonusCoin003" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" unique_id=753786194 instance=ExtResource("money")]
+position = Vector2(-9.333, -71.837)
+
+[node name="BonusCoin004" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" unique_id=765511660 instance=ExtResource("money")]
+position = Vector2(0, -78)
+
+[node name="BonusCoin005" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" unique_id=1178052507 instance=ExtResource("money")]
+position = Vector2(9.333, -71.837)
+
+[node name="BonusCoin006" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" unique_id=918555730 instance=ExtResource("money")]
+position = Vector2(18.667, -55)
+
+[node name="BonusCoin007" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" unique_id=1700436332 instance=ExtResource("money")]
+position = Vector2(28, -32)
+
+[node name="BonusLedge2" parent="World/BonusRoutes" unique_id=793401101 instance=ExtResource("bonus_platform")]
+position = Vector2(968, 120)
+scale = Vector2(0.75, 1)
+
+[node name="BonusCoins2" type="Node2D" parent="World/BonusRoutes/BonusLedge2" unique_id=1334960385]
+position = Vector2(0.5, 0)
+scale = Vector2(1.3333334, 1)
+
+[node name="BonusCoin008" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" unique_id=382163754 instance=ExtResource("money")]
+position = Vector2(-28, -32)
+
+[node name="BonusCoin009" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" unique_id=680340739 instance=ExtResource("money")]
+position = Vector2(-18.667, -55)
+
+[node name="BonusCoin010" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" unique_id=628642357 instance=ExtResource("money")]
+position = Vector2(-9.333, -71.837)
+
+[node name="BonusCoin011" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" unique_id=2064701718 instance=ExtResource("money")]
+position = Vector2(0, -78)
+
+[node name="BonusCoin012" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" unique_id=1680256471 instance=ExtResource("money")]
+position = Vector2(9.333, -71.837)
+
+[node name="BonusCoin013" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" unique_id=1730373175 instance=ExtResource("money")]
+position = Vector2(18.667, -55)
+
+[node name="BonusCoin014" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" unique_id=70655314 instance=ExtResource("money")]
+position = Vector2(28, -32)
+
+[node name="Hazards" type="Node2D" parent="." unique_id=829836110]
+
+[node name="Spikes1" parent="Hazards" unique_id=963949450 instance=ExtResource("spikes")]
 position = Vector2(540, 200)
 
-[node name="ExitLaser" parent="Hazards" instance=ExtResource("laser")]
+[node name="ExitLaser" parent="Hazards" unique_id=1763154040 instance=ExtResource("laser")]
 position = Vector2(1312, 214)
-length = 96.0
 warn_time = 1.0
 on_time = 1.0
 off_time = 2.2
 start_delay = 1.0
 
-[node name="Pickups" type="Node2D" parent="."]
+[node name="Pickups" type="Node2D" parent="." unique_id=2019487034]
 
-[node name="Key" parent="Pickups" instance=ExtResource("key")]
+[node name="Key" parent="Pickups" unique_id=488222267 instance=ExtResource("key")]
 position = Vector2(688, 128)
 
-[node name="Money1" parent="Pickups" instance=ExtResource("money")]
+[node name="Money1" parent="Pickups" unique_id=1809149490 instance=ExtResource("money")]
 position = Vector2(232, 256)
 
-[node name="Money2" parent="Pickups" instance=ExtResource("money")]
+[node name="Money2" parent="Pickups" unique_id=934565126 instance=ExtResource("money")]
 position = Vector2(376, 216)
 
-[node name="Money3" parent="Pickups" instance=ExtResource("money")]
+[node name="Money3" parent="Pickups" unique_id=123943155 instance=ExtResource("money")]
 position = Vector2(520, 176)
 
-[node name="Money4" parent="Pickups" instance=ExtResource("money")]
+[node name="Money4" parent="Pickups" unique_id=486498421 instance=ExtResource("money")]
 position = Vector2(664, 136)
 
-[node name="Money5" parent="Pickups" instance=ExtResource("money")]
+[node name="Money5" parent="Pickups" unique_id=554045990 instance=ExtResource("money")]
 position = Vector2(808, 176)
 
-[node name="Money6" parent="World/Platforms/MovingPlatform1" instance=ExtResource("money")]
-position = Vector2(8, -32)
-
-[node name="Money7" parent="Pickups" instance=ExtResource("money")]
+[node name="Money7" parent="Pickups" unique_id=1592295012 instance=ExtResource("money")]
 position = Vector2(1144, 256)
 
-[node name="Money8" parent="Pickups" instance=ExtResource("money")]
+[node name="Money8" parent="Pickups" unique_id=1382697334 instance=ExtResource("money")]
 position = Vector2(1320, 288)
 
-[node name="Exitdoor" parent="." instance=ExtResource("door")]
+[node name="EnergyPickup3" parent="Pickups" unique_id=616513121 instance=ExtResource("energy_pickup")]
+position = Vector2(1456, 292)
+
+[node name="Exitdoor" parent="." unique_id=913962223 instance=ExtResource("door")]
 position = Vector2(1536, 283)
 
-[node name="player" parent="." instance=ExtResource("player")]
-movement_energy_enabled = false
+[node name="player" parent="." unique_id=2010645807 instance=ExtResource("player")]
 position = Vector2(48, 290)
+movement_energy_enabled = false
 
-[node name="Camera2D" type="Camera2D" parent="player"]
-process_callback = 0
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=1974971390]
 position = Vector2(40, -60)
 zoom = Vector2(1.75, 1.75)
+process_callback = 0
 position_smoothing_enabled = true
 script = ExtResource("camera")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1483316897]
 
-[node name="CashLabel" type="Label" parent="HUD"]
+[node name="CashLabel" type="Label" parent="HUD" unique_id=867993035]
 offset_left = 17.0
 offset_top = 5.0
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 24
 script = ExtResource("cash")
 
-[node name="LevelLabel" type="Label" parent="HUD"]
+[node name="LevelLabel" type="Label" parent="HUD" unique_id=818824547]
 offset_left = 17.0
 offset_top = 40.0
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 20
 text = "Level 2 - Platform Challenge"
 
+[node name="LivesDisplay" parent="HUD" unique_id=80811508 instance=ExtResource("lives_display")]
 
-[node name="LivesDisplay" parent="HUD" instance=ExtResource("lives_display")]
+[node name="EnergyDisplay" parent="HUD" unique_id=1116552426 instance=ExtResource("energy_display")]
+anchors_preset = 5
 
-[node name="SecurityGuard" parent="." instance=ExtResource("guard")]
+[node name="SecurityGuard" parent="." unique_id=1520496336 instance=ExtResource("guard")]
 position = Vector2(1424, 290)
-
-[node name="EnergyDisplay" parent="HUD" instance=ExtResource("energy_display")]
-
-[node name="EntranceStairs" parent="World/Platforms" instance=ExtResource("stairs")]
-position = Vector2(172, 317)
-scale = Vector2(0.5, 1)
-
-[node name="UpperStairs" parent="World/Platforms" instance=ExtResource("stairs")]
-position = Vector2(312, 285)
-scale = Vector2(0.5, 1.25)
-
-[node name="EnergyPickup3" parent="Pickups" instance=ExtResource("energy_pickup")]
-position = Vector2(1456, 292)
-
-[node name="BonusRoutes" type="Node2D" parent="World"]
-
-[node name="BonusLedge1" parent="World/BonusRoutes" instance=ExtResource("bonus_platform")]
-position = Vector2(888, 160)
-scale = Vector2(0.75, 1)
-
-[node name="BonusLedge2" parent="World/BonusRoutes" instance=ExtResource("bonus_platform")]
-position = Vector2(968, 120)
-scale = Vector2(0.75, 1)
-
-[node name="BonusCoins1" type="Node2D" parent="World/BonusRoutes/BonusLedge1"]
-position = Vector2(0.5, 0)
-scale = Vector2(1.3333333333333333, 1)
-
-[node name="BonusCoin001" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" instance=ExtResource("money")]
-position = Vector2(-28.000, -32.000)
-
-[node name="BonusCoin002" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" instance=ExtResource("money")]
-position = Vector2(-18.667, -55.000)
-
-[node name="BonusCoin003" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" instance=ExtResource("money")]
-position = Vector2(-9.333, -71.837)
-
-[node name="BonusCoin004" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" instance=ExtResource("money")]
-position = Vector2(0.000, -78.000)
-
-[node name="BonusCoin005" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" instance=ExtResource("money")]
-position = Vector2(9.333, -71.837)
-
-[node name="BonusCoin006" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" instance=ExtResource("money")]
-position = Vector2(18.667, -55.000)
-
-[node name="BonusCoin007" parent="World/BonusRoutes/BonusLedge1/BonusCoins1" instance=ExtResource("money")]
-position = Vector2(28.000, -32.000)
-
-[node name="BonusCoins2" type="Node2D" parent="World/BonusRoutes/BonusLedge2"]
-position = Vector2(0.5, 0)
-scale = Vector2(1.3333333333333333, 1)
-
-[node name="BonusCoin008" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" instance=ExtResource("money")]
-position = Vector2(-28.000, -32.000)
-
-[node name="BonusCoin009" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" instance=ExtResource("money")]
-position = Vector2(-18.667, -55.000)
-
-[node name="BonusCoin010" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" instance=ExtResource("money")]
-position = Vector2(-9.333, -71.837)
-
-[node name="BonusCoin011" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" instance=ExtResource("money")]
-position = Vector2(0.000, -78.000)
-
-[node name="BonusCoin012" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" instance=ExtResource("money")]
-position = Vector2(9.333, -71.837)
-
-[node name="BonusCoin013" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" instance=ExtResource("money")]
-position = Vector2(18.667, -55.000)
-
-[node name="BonusCoin014" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" instance=ExtResource("money")]
-position = Vector2(28.000, -32.000)
-
-[node name="BonusCoins3" type="Node2D" parent="World/Platforms/Platform3"]
-position = Vector2(0.5, 0)
-scale = Vector2(0.8, 1)
-
-[node name="BonusCoin015" parent="World/Platforms/Platform3/BonusCoins3" instance=ExtResource("money")]
-position = Vector2(-28.000, -32.000)
-
-[node name="BonusCoin016" parent="World/Platforms/Platform3/BonusCoins3" instance=ExtResource("money")]
-position = Vector2(-14.000, -63.113)
-
-[node name="BonusCoin017" parent="World/Platforms/Platform3/BonusCoins3" instance=ExtResource("money")]
-position = Vector2(0.000, -76.000)
-
-[node name="BonusCoin018" parent="World/Platforms/Platform3/BonusCoins3" instance=ExtResource("money")]
-position = Vector2(14.000, -63.113)
-
-[node name="BonusCoin019" parent="World/Platforms/Platform3/BonusCoins3" instance=ExtResource("money")]
-position = Vector2(28.000, -32.000)
-
-[node name="BonusCoins4" type="Node2D" parent="World/Platforms/MovingPlatform1"]
-position = Vector2(8, 0)
-scale = Vector2(1.0, 1)
-
-[node name="BonusCoin020" parent="World/Platforms/MovingPlatform1/BonusCoins4" instance=ExtResource("money")]
-position = Vector2(-28.000, -32.000)
-
-[node name="BonusCoin021" parent="World/Platforms/MovingPlatform1/BonusCoins4" instance=ExtResource("money")]
-position = Vector2(-14.000, -64.527)
-
-[node name="BonusCoin022" parent="World/Platforms/MovingPlatform1/BonusCoins4" instance=ExtResource("money")]
-position = Vector2(0.000, -78.000)
-
-[node name="BonusCoin023" parent="World/Platforms/MovingPlatform1/BonusCoins4" instance=ExtResource("money")]
-position = Vector2(14.000, -64.527)
-
-[node name="BonusCoin024" parent="World/Platforms/MovingPlatform1/BonusCoins4" instance=ExtResource("money")]
-position = Vector2(28.000, -32.000)
