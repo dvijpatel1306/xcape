@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dlvpxtu3n4nxd" path="res://scripts/background.gd" id="3_5newe"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
-[ext_resource type="PackedScene" path="res://scenes/platformlong.tscn" id="platform"]
-[ext_resource type="PackedScene" path="res://scenes/movingplatform.tscn" id="moving"]
+[ext_resource type="PackedScene" path="res://scenes/wood_platform.tscn" id="platform"]
+[ext_resource type="PackedScene" path="res://scenes/wood_moving_platform.tscn" id="moving"]
 [ext_resource type="PackedScene" path="res://scenes/key.tscn" id="key"]
 [ext_resource type="PackedScene" path="res://scenes/exitdoor.tscn" id="door"]
 [ext_resource type="PackedScene" path="res://scenes/money.tscn" id="money"]
