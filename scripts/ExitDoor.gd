@@ -12,12 +12,17 @@ func _on_body_entered(body):
 	if body.is_dead:
 		return
 	if GameState.has_key:
+		if not get_tree().get_nodes_in_group("security_guards").is_empty():
+			$Label.text = "Defeat the guard!"
+			show_locked()
+			return
 		opening = true
 		$AnimatedSprite2D.play("open")
 		await $AnimatedSprite2D.animation_finished
 		if is_instance_valid(body) and not body.is_dead:
 			GameState.finish_level()
 	else:
+		$Label.text = "Need the Key!"
 		show_locked()
 
 func show_locked():

@@ -124,6 +124,7 @@ Escape through six increasingly difficult levels. Find the golden key in each le
 [b]CONTROLS[/b]
 Left / Right Arrow: move left or right.
 Space or Up Arrow: jump while standing on a platform. You cannot jump again in midair.
+F: punch in the direction you face. Get close to the guard and land 3 punches to defeat them. You can punch again after a short cooldown.
 Hold Z: zoom out to inspect the route ahead. Release Z to return to the normal view.
 
 [b]GOLDEN KEYS AND COINS[/b]
@@ -135,6 +136,9 @@ You start each game with 3 lives, shown as three player faces at the top right. 
 [b]PLATFORMS AND JUMPS[/b]
 Line up your jumps and aim for the middle of each landing. Ride moving platforms across wide gaps, then jump onto solid ground. Wait in a safe place if a platform is too far away.
 In Level 6, red-brick platforms have a bright top edge to mark the landing surface.
+
+[b]SECURITY GUARD[/b]
+A guard patrols near the Level 2 exit. Face them and press F to punch. The guard flashes red before striking; move or jump away, or interrupt the attack with a punch. A guard strike costs a life and 500 points, like other deaths. Defeat the guard and collect the golden key to use the exit.
 
 [b]TRAPS AND HAZARDS[/b]
 Spikes: touching them is fatal. Jump over them or choose a safe route.

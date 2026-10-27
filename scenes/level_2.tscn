@@ -17,6 +17,8 @@
 
 [ext_resource type="Texture2D" path="res://assets/backgrounds/level_2_jail_corridor.png" id="jail_corridor"]
 
+[ext_resource type="PackedScene" path="res://scenes/security_guard.tscn" id="guard"]
+
 [node name="Level2" type="Node2D"]
 
 [node name="Background" type="CanvasLayer" parent="."]
@@ -68,8 +70,8 @@ position = Vector2(1168, 288)
 scale = Vector2(1.5, 1)
 
 [node name="Platform9" parent="World/Platforms" instance=ExtResource("platform")]
-position = Vector2(1344, 320)
-scale = Vector2(3.0, 1)
+position = Vector2(1408, 320)
+scale = Vector2(5.0, 1)
 
 [node name="Hazards" type="Node2D" parent="."]
 
@@ -114,7 +116,7 @@ position = Vector2(1144, 256)
 position = Vector2(1320, 288)
 
 [node name="Exitdoor" parent="." instance=ExtResource("door")]
-position = Vector2(1378, 283)
+position = Vector2(1536, 283)
 
 [node name="player" parent="." instance=ExtResource("player")]
 position = Vector2(48, 290)
@@ -144,3 +146,6 @@ text = "Level 2 - Platform Challenge"
 
 
 [node name="LivesDisplay" parent="HUD" instance=ExtResource("lives_display")]
+
+[node name="SecurityGuard" parent="." instance=ExtResource("guard")]
+position = Vector2(1424, 290)

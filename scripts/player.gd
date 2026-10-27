@@ -11,13 +11,17 @@ const STEP_HEIGHT = 18.0   # one 16 pixel tile plus a little extra
 
 var spawn_position = Vector2.ZERO
 var is_dead = false
+var is_attacking = false
+var attack_cooldown: float = 0.0
 
 
 func _ready():
+	add_to_group("player")
 	spawn_position = global_position
 	anim.offset.x = SPRITE_SHIFT
 
 func _physics_process(delta):
+	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	if is_dead:
 		return
 
@@ -64,12 +68,31 @@ func try_step_up(direction, delta):
 		global_position.y -= STEP_HEIGHT
 
 func update_animation(direction):
+	if is_attacking:
+		return
 	if velocity.y < 0 and not is_on_floor():
 		anim.play("jump")
 	elif direction != 0:
 		anim.play("run")
 	else:
 		anim.play("idle")
+
+func _unhandled_input(event):
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F:
+		_start_attack()
+
+func _start_attack():
+	if is_dead or is_attacking or attack_cooldown > 0.0:
+		return
+	is_attacking = true
+	attack_cooldown = 0.45
+	anim.play("attack")
+	await get_tree().create_timer(0.12).timeout
+	if not is_dead:
+		for guard in get_tree().get_nodes_in_group("security_guards"):
+			guard.receive_hit(self)
+	await get_tree().create_timer(0.23).timeout
+	is_attacking = false
 
 func die(play_animation = true):
 	if is_dead:
