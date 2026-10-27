@@ -3,15 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://cx5aidgj6mvuh" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/1 Tiles/Tileset.png" id="1_n41ed"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pu3f8"]
-size = Vector2(32, 6)
+size = Vector2(57.5, 6)
 
 [node name="platform" type="AnimatableBody2D" unique_id=325410287]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=433045643]
 texture_filter = 1
+position = Vector2(8.500001, 0)
+scale = Vector2(1.53125, 1)
 texture = ExtResource("1_n41ed")
 region_enabled = true
-region_rect = Rect2(192, 57, 32, 6)
+region_rect = Rect2(250, 57, 32, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=253029640]
+position = Vector2(8, 0)
 shape = SubResource("RectangleShape2D_pu3f8")
