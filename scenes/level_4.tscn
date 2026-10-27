@@ -1,11 +1,6 @@
 [gd_scene format=3 uid="uid://c4ruj7gs6t83w"]
 
-[ext_resource type="Texture2D" uid="uid://cxn6ii25unix8" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/1.png" id="1_0tnpc"]
-[ext_resource type="Texture2D" uid="uid://dms5wb22riowd" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/2.png" id="2_vtaks"]
 [ext_resource type="Script" uid="uid://dlvpxtu3n4nxd" path="res://scripts/background.gd" id="3_5newe"]
-[ext_resource type="Texture2D" uid="uid://cg67dilyvhryr" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/3.png" id="3_kvpfn"]
-[ext_resource type="Texture2D" uid="uid://d08yail3cmjr0" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/4.png" id="4_dinhu"]
-[ext_resource type="Texture2D" uid="uid://y81jkmf7cjwm" path="res://assets/tileset/Power-Station-Free-Tileset-Pixel-Art/2 Background/Night/5.png" id="5_kvuet"]
 [ext_resource type="PackedScene" uid="uid://djjef3ub5bq4q" path="res://scenes/platformlong.tscn" id="bonus_platform"]
 [ext_resource type="Script" uid="uid://dqv73jtb666ox" path="res://scripts/camera_2d.gd" id="camera"]
 [ext_resource type="Script" uid="uid://m3o2ii3ko58j" path="res://scripts/cash_label.gd" id="cash"]
@@ -21,41 +16,19 @@
 [ext_resource type="PackedScene" uid="uid://13lr178hln2s" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" uid="uid://dq68p1rpu4s1w" path="res://scenes/spikes.tscn" id="spikes"]
 
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_4_prison_courtyard.png" id="courtyard"]
+
 [node name="Level4" type="Node2D" unique_id=485661473]
 
-[node name="Background" type="CanvasLayer" parent="." unique_id=885402819]
+[node name="Background" type="CanvasLayer" parent="."]
 layer = -1
 script = ExtResource("3_5newe")
 
-[node name="layer1" type="Sprite2D" parent="Background" unique_id=205078107]
+[node name="PrisonCourtyard" type="Sprite2D" parent="Background"]
 texture_filter = 1
 position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("1_0tnpc")
-
-[node name="layer2" type="Sprite2D" parent="Background" unique_id=1789633018]
-texture_filter = 1
-position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("2_vtaks")
-
-[node name="layer3" type="Sprite2D" parent="Background" unique_id=27940908]
-texture_filter = 1
-position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("3_kvpfn")
-
-[node name="layer4" type="Sprite2D" parent="Background" unique_id=632917306]
-texture_filter = 1
-position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("4_dinhu")
-
-[node name="layer5" type="Sprite2D" parent="Background" unique_id=2057550294]
-texture_filter = 1
-position = Vector2(576, 324)
-scale = Vector2(2, 2)
-texture = ExtResource("5_kvuet")
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("courtyard")
 
 [node name="World" type="Node2D" parent="." unique_id=1555469435]
 
