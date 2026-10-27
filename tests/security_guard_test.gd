@@ -52,13 +52,13 @@ func _run():
 	for hit in range(5):
 		attacker._attack(player)
 		_check(attacker.get_node("HealthLabel").text == "!", "Guard strike must show its warning first.")
-		await create_timer(0.8).timeout
+		await create_timer(0.4).timeout
 		_check(player.health == 4 - hit, "Each guard punch must remove exactly one health.")
 		if hit < 4:
 			_check(not player.is_dead and state.lives == 3 and state.get_score() == 0, "First four punches must not cost lives or points.")
 			player.receive_guard_hit()
 			_check(player.health == 4 - hit, "Hit protection must prevent double damage.")
-			await create_timer(0.7).timeout
+			await create_timer(0.55).timeout
 	_check(player.is_dead, "The fifth guard punch must defeat the player.")
 	_check(state.lives == 2 and state.get_score() == -500, "Fifth punch must cost exactly one life and 500 points.")
 	player.die()

@@ -6,7 +6,7 @@ extends CharacterBody2D
 var health: int = 3
 var origin_x: float
 var facing: float = -1.0
-var attack_cooldown: float = 0.8
+var attack_cooldown: float = 0.4
 var stun_time: float = 0.0
 var attacking: bool = false
 var attack_token: int = 0
@@ -56,13 +56,13 @@ func _physics_process(delta):
 
 func _attack(player: CharacterBody2D):
 	attacking = true
-	attack_cooldown = 1.6
+	attack_cooldown = 0.85
 	attack_token += 1
 	var token := attack_token
 	sprite.play("idle")
 	sprite.modulate = Color("ff7868")
 	$HealthLabel.text = "!"
-	await get_tree().create_timer(0.75).timeout
+	await get_tree().create_timer(0.35).timeout
 	if health <= 0 or token != attack_token:
 		return
 	sprite.modulate = Color.WHITE
@@ -71,7 +71,7 @@ func _attack(player: CharacterBody2D):
 		var offset := player.global_position - global_position
 		if absf(offset.x) <= 40.0 and absf(offset.y) < 30.0 and offset.x * facing >= -4.0:
 			player.receive_guard_hit()
-	await get_tree().create_timer(0.35).timeout
+	await get_tree().create_timer(0.30).timeout
 	if health > 0 and token == attack_token:
 		attacking = false
 		_update_health()
