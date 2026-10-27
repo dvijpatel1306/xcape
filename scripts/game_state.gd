@@ -14,12 +14,15 @@ const GAME_OVER = "res://scenes/game_over.tscn"
 const COIN_POINTS = 100
 const STARTING_LIVES = 3
 const DEATH_PENALTY = 500
+const EXTRA_LIFE_SCORE = 5000
 
 var current_level = 0
 var has_key = false
 var coins = 0
 var deaths = 0
 var lives = STARTING_LIVES
+var bonus_lives_earned: int = 0
+var next_extra_life_score: int = EXTRA_LIFE_SCORE
 var collected_coins: Dictionary = {}
 
 
@@ -34,6 +37,14 @@ func collect_coin(pickup_id: String):
 		return
 	collected_coins[pickup_id] = true
 	coins += 1
+	_award_extra_lives()
+
+func _award_extra_lives():
+	# Each score milestone can reward a life only once during this game.
+	while get_score() >= next_extra_life_score:
+		lives += 1
+		bonus_lives_earned += 1
+		next_extra_life_score += EXTRA_LIFE_SCORE
 
 func register_death():
 	if lives <= 0:
@@ -55,6 +66,8 @@ func start_game():
 	coins = 0
 	deaths = 0
 	lives = STARTING_LIVES
+	bonus_lives_earned = 0
+	next_extra_life_score = EXTRA_LIFE_SCORE
 	collected_coins.clear()
 	get_tree().call_deferred("change_scene_to_file", LEVEL)
 

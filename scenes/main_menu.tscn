@@ -125,7 +125,7 @@ Hold Z: zoom out to inspect the route ahead. Release Z to return to the normal v
 Touch the golden key to collect it. Each new level needs its own key.
 Touch spinning gold coins to collect them. Each coin is worth 100 points, shown in the Score counter. For example, 5 coins earn 500 points. Coins are optional; the key is required to escape. Each level offers more coins than the last, from 24 in Level 1 to 64 in Level 6. Look for high coin arcs, narrow bonus ledges, moving-platform rewards, and timed hazard crossings. These optional routes offer more points at greater risk.
 Your score accumulates across levels. Completing a level carries your points into the next level. Starting a new game resets the score to zero.
-You start each game with 3 lives, shown as three player faces at the top right. A face dims each time you lose a life. Every death costs 1 life and exactly 500 points. Your score can go below zero. Lives carry between levels and are not refilled when you complete a level. Each new level and retry requires you to collect its golden key again.
+You start each game with 3 lives, shown as three player faces at the top right. A face dims each time you lose a life. Every death costs 1 life and exactly 500 points. Your score can go below zero. Lives carry between levels. Reaching 5,000 points earns an extra life, with another at 10,000, 15,000, and every further 5,000-point milestone. Each milestone rewards only once per game, even if a death penalty lowers your score and you reach it again. Extra lives appear as additional player faces. Each new level and retry requires you to collect its golden key again.
 
 [b]PLATFORMS AND JUMPS[/b]
 Line up your jumps and aim for the middle of each landing. Ride moving platforms across wide gaps, then jump onto solid ground. Wait in a safe place if a platform is too far away.
@@ -149,7 +149,7 @@ Falling off the level or entering a kill zone also restarts the level.
 
 [b]WHEN YOU DIE[/b]
 If you have lives remaining, you restart the current level from its starting position after losing 1 life and 500 points. Platforms, hazards, and the golden key reset. Your remaining score carries on, and coins you already collected stay collected so each coin can only award points once per level. Collect the key again before heading to the exit.
-When your third life is lost, the Game Over screen shows your final score. Select Try Again to restart from Level 1 with 3 lives and a score of zero, or choose Main Menu to return to the menu.
+When all your lives, including any bonus lives, are lost, the Game Over screen shows your final score. Select Try Again to restart from Level 1 with 3 lives and a score of zero, or choose Main Menu to return to the menu.
 
 [b]TIPS FOR A SUCCESSFUL ESCAPE[/b]
 Use Z to plan your next few jumps. Watch a full hazard cycle before moving. Pause on safe platforms between obstacles, and focus on reaching the exit before chasing risky coins. There is no countdown timer.
