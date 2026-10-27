@@ -70,7 +70,7 @@ func _attack(player: CharacterBody2D):
 	if is_instance_valid(player) and not player.is_dead:
 		var offset := player.global_position - global_position
 		if absf(offset.x) <= 40.0 and absf(offset.y) < 30.0 and offset.x * facing >= -4.0:
-			player.die()
+			player.receive_guard_hit()
 	await get_tree().create_timer(0.35).timeout
 	if health > 0 and token == attack_token:
 		attacking = false

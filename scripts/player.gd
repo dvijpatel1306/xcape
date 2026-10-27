@@ -6,6 +6,7 @@ const FALL_LIMIT = 700.0
 const RESPAWN_DELAY = 0.8
 const SPRITE_SHIFT = 8.0
 const STEP_HEIGHT = 18.0   # one 16 pixel tile plus a little extra
+const MAX_HEALTH = 5
 
 @onready var anim = $AnimatedSprite2D
 
@@ -13,6 +14,10 @@ var spawn_position = Vector2.ZERO
 var is_dead = false
 var is_attacking = false
 var attack_cooldown: float = 0.0
+var health: int = MAX_HEALTH
+var damage_locked: bool = false
+var hurt_time: float = 0.0
+var attack_id: int = 0
 
 
 func _ready():
@@ -22,6 +27,9 @@ func _ready():
 
 func _physics_process(delta):
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
+	hurt_time = maxf(0.0, hurt_time - delta)
+	$HealthLabel.visible = not get_tree().get_nodes_in_group("security_guards").is_empty()
+	$HealthLabel.text = "%d / %d" % [health, MAX_HEALTH]
 	if is_dead:
 		return
 
@@ -68,7 +76,7 @@ func try_step_up(direction, delta):
 		global_position.y -= STEP_HEIGHT
 
 func update_animation(direction):
-	if is_attacking:
+	if is_attacking or hurt_time > 0.0:
 		return
 	if velocity.y < 0 and not is_on_floor():
 		anim.play("jump")
@@ -82,22 +90,46 @@ func _unhandled_input(event):
 		_start_attack()
 
 func _start_attack():
-	if is_dead or is_attacking or attack_cooldown > 0.0:
+	if is_dead or is_attacking or attack_cooldown > 0.0 or hurt_time > 0.0:
 		return
 	is_attacking = true
+	attack_id += 1
+	var token := attack_id
 	attack_cooldown = 0.45
 	anim.play("attack")
 	await get_tree().create_timer(0.12).timeout
-	if not is_dead:
+	if not is_dead and token == attack_id:
 		for guard in get_tree().get_nodes_in_group("security_guards"):
 			guard.receive_hit(self)
 	await get_tree().create_timer(0.23).timeout
+	if token == attack_id:
+		is_attacking = false
+
+func receive_guard_hit():
+	if is_dead or damage_locked:
+		return
+	health -= 1
+	$HealthLabel.text = "%d / %d" % [health, MAX_HEALTH]
+	if health <= 0:
+		die()
+		return
+	damage_locked = true
+	hurt_time = 0.25
+	attack_id += 1
 	is_attacking = false
+	anim.play("damage")
+	anim.modulate = Color("ff8b7b")
+	await get_tree().create_timer(0.65).timeout
+	damage_locked = false
+	if not is_dead:
+		anim.modulate = Color.WHITE
 
 func die(play_animation = true):
 	if is_dead:
 		return
 	is_dead = true
+	health = 0
+	anim.modulate = Color.WHITE
 	GameState.register_death()
 	velocity = Vector2.ZERO
 
