@@ -1,0 +1,3 @@
+Tool: built-in image_gen
+
+Use case: stylized-concept. Asset type: opaque 16:9 landscape background texture for a 2D pixel-art platform game. Create a bright daytime nature landscape: pale blue sky with soft white pixel clouds, distant blue-green mountains, layered rolling green hills, and leafy forest trees concentrated in the bottom third. Crisp deliberate pixel art with chunky square pixels, restrained detail, cheerful natural greens, sunlight. Keep middle and upper areas spacious and low contrast so foreground platforms, red lasers and player remain easy to see. Pure background scenery only: no characters, no platforms, no buildings, no industrial structures, no text, no watermark. Full bleed landscape composition, preferably 1536x864.

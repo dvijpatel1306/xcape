@@ -7,6 +7,7 @@ const LEVELS = [
 	"res://scenes/level_3.tscn",
 	"res://scenes/level_4.tscn",
 	"res://scenes/level_5.tscn",
+	"res://scenes/level_6.tscn",
 ]
 const MENU = "res://scenes/main_menu.tscn"
 
