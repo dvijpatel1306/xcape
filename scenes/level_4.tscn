@@ -269,7 +269,7 @@ off_time = 2.0
 start_delay = 1.0
 
 [node name="Spikes1" parent="Hazards" unique_id=1271568548 instance=ExtResource("spikes")]
-position = Vector2(1210, 200)
+position = Vector2(1214, 197)
 
 [node name="Pickups" type="Node2D" parent="." unique_id=187436480]
 

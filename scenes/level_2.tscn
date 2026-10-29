@@ -182,7 +182,7 @@ position = Vector2(28, -32)
 [node name="Hazards" type="Node2D" parent="." unique_id=829836110]
 
 [node name="Spikes1" parent="Hazards" unique_id=963949450 instance=ExtResource("spikes")]
-position = Vector2(540, 200)
+position = Vector2(540, 197)
 
 [node name="ExitLaser" parent="Hazards" unique_id=1763154040 instance=ExtResource("laser")]
 position = Vector2(1312, 214)

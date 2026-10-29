@@ -21,9 +21,14 @@ GameState="*uid://qq4trfr81360"
 
 [display]
 
+window/size/mode=2
+window/size/window_width_override=1152
+window/size/window_height_override=648
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/vsync/vsync_mode=0
+window/size/min_width=800
+window/size/min_height=450
 
 [dotnet]
 
