@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[node name="PrisonStairs" type="StaticBody2D"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, 24, 64, 24, 64, -32, 48, -32, 48, -24, 32, -24, 32, -16, 16, -16, 16, -8, 0, -8)
+
+[node name="Step1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -8, 16, -8, 16, 24, 0, 24)
+color = Color(0.27, 0.32, 0.38, 1)
+
+[node name="Edge1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -8, 16, -8, 16, -6, 0, -6)
+color = Color(0.76, 0.79, 0.81, 1)
+
+[node name="Riser1" type="Line2D" parent="."]
+points = PackedVector2Array(0, -6, 0, 24)
+width = 1.0
+default_color = Color(0.10, 0.14, 0.18, 1)
+
+[node name="Step2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(16, -16, 32, -16, 32, 24, 16, 24)
+color = Color(0.27, 0.32, 0.38, 1)
+
+[node name="Edge2" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(16, -16, 32, -16, 32, -14, 16, -14)
+color = Color(0.76, 0.79, 0.81, 1)
+
+[node name="Riser2" type="Line2D" parent="."]
+points = PackedVector2Array(16, -14, 16, 24)
+width = 1.0
+default_color = Color(0.10, 0.14, 0.18, 1)
+
+[node name="Step3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(32, -24, 48, -24, 48, 24, 32, 24)
+color = Color(0.27, 0.32, 0.38, 1)
+
+[node name="Edge3" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(32, -24, 48, -24, 48, -22, 32, -22)
+color = Color(0.76, 0.79, 0.81, 1)
+
+[node name="Riser3" type="Line2D" parent="."]
+points = PackedVector2Array(32, -22, 32, 24)
+width = 1.0
+default_color = Color(0.10, 0.14, 0.18, 1)
+
+[node name="Step4" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(48, -32, 64, -32, 64, 24, 48, 24)
+color = Color(0.27, 0.32, 0.38, 1)
+
+[node name="Edge4" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(48, -32, 64, -32, 64, -30, 48, -30)
+color = Color(0.76, 0.79, 0.81, 1)
+
+[node name="Riser4" type="Line2D" parent="."]
+points = PackedVector2Array(48, -30, 48, 24)
+width = 1.0
+default_color = Color(0.10, 0.14, 0.18, 1)

@@ -2,6 +2,49 @@
 
 [ext_resource type="Script" uid="uid://5fpu4btd2mu8" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="Texture2D" uid="uid://dudaw0r10aawg" path="res://assets/sprites/xcape logo/xcape_logo.png" id="2_ekxnf"]
+[ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
+
+[ext_resource type="Texture2D" path="res://assets/backgrounds/main_menu_prison_freedom.png" id="menu_background"]
+
+[ext_resource type="Theme" path="res://themes/menu_theme.tres" id="menu_theme"]
+[ext_resource type="Theme" path="res://themes/menu_primary.tres" id="primary_theme"]
+
+[ext_resource type="Script" path="res://scripts/menu_button.gd" id="button_motion"]
+
+[sub_resource type="StyleBoxFlat" id="HowPanelStyle"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.04, 0.075, 0.10, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.63, 0.36, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="MenuCardStyle"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.035, 0.065, 0.085, 0.88)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9, 0.72, 0.39, 0.8)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 24
+shadow_offset = Vector2(0, 10)
 
 [node name="MainMenu" type="Control" unique_id=1842414515]
 layout_mode = 3
@@ -10,16 +53,43 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("menu_theme")
 script = ExtResource("1_l6cm7")
 
-[node name="Background" type="ColorRect" parent="." unique_id=529536343]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.08235294, 0.3647059, 0.40784314, 1)
+mouse_filter = 2
+texture_filter = 1
+texture = ExtResource("menu_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackgroundShade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.015, 0.025, 0.045, 0.25)
+
+[node name="MenuCard" type="Panel" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -260.0
+offset_right = 240.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("MenuCardStyle")
 
 [node name="VBox" type="VBoxContainer" parent="." unique_id=688326426]
 layout_mode = 1
@@ -28,61 +98,142 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -208.0
+offset_top = -226.0
+offset_right = 208.0
+offset_bottom = 226.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 14
 
 [node name="Logo" type="TextureRect" parent="VBox" unique_id=108745371]
 texture_filter = 1
-custom_minimum_size = Vector2(600, 226)
+custom_minimum_size = Vector2(416, 158)
 layout_mode = 2
 texture = ExtResource("2_ekxnf")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StartButton" type="Button" parent="VBox" unique_id=1366878641]
-custom_minimum_size = Vector2(220, 44)
+[node name="Tagline" type="Label" parent="VBox"]
 layout_mode = 2
-text = "Start"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.76, 0.82, 0.80, 1)
+text = "Your escape starts here."
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="VBox" unique_id=1366878641]
+script = ExtResource("button_motion")
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme = ExtResource("primary_theme")
+text = "START ESCAPE"
 
 [node name="HowButton" type="Button" parent="VBox" unique_id=2057866983]
-custom_minimum_size = Vector2(220, 44)
+script = ExtResource("button_motion")
+custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
-text = "How to Play"
+text = "HOW TO PLAY"
 
 [node name="QuitButton" type="Button" parent="VBox" unique_id=1027812669]
-custom_minimum_size = Vector2(220, 44)
+script = ExtResource("button_motion")
+custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
-text = "Quit"
+text = "EXIT GAME"
+
+[node name="Footer" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.7, 0.65, 0.51, 1)
+text = "FIVE LEVELS. ONE WAY OUT."
+horizontal_alignment = 1
 
 [node name="HowPanel" type="PanelContainer" parent="." unique_id=148412306]
 visible = false
-custom_minimum_size = Vector2(600, 260)
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -300.0
-offset_top = -260.0
-offset_right = 300.0
+anchors_preset = -1
+anchor_left = 0.06
+anchor_top = 0.06
+anchor_right = 0.94
+anchor_bottom = 0.94
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("HowPanelStyle")
 
 [node name="VBox" type="VBoxContainer" parent="HowPanel" unique_id=2140841454]
 layout_mode = 2
+theme_override_constants/separation = 14
 
-[node name="HowLabel" type="Label" parent="HowPanel/VBox" unique_id=1103055905]
+[node name="Title" type="Label" parent="HowPanel/VBox" unique_id=1046813281]
 layout_mode = 2
-text = "Left and right arrows move, space bar or up arrow to  jumps. Grab the keycard, then reach the exit in time! Watch out for traps!"
-vertical_alignment = 2
-autowrap_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.43, 1)
+theme_override_font_sizes/font_size = 28
+text = "HOW TO PLAY"
+
+[node name="Scroll" type="ScrollContainer" parent="HowPanel/VBox" unique_id=1598110953]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="HowLabel" type="RichTextLabel" parent="HowPanel/VBox/Scroll" unique_id=1103055905]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+text = "[color=#efca84][b]YOUR MISSION[/b][/color]
+Escape through five increasingly difficult levels. Find the golden key in each level, then touch the exit door to open it and continue. The door stays locked until you have the key. Completing Level 5 returns you to the main menu.
+
+[color=#efca84][b]CONTROLS[/b][/color]
+Left / Right Arrow: move left or right.
+Space or Up Arrow: jump while standing on a platform. You cannot jump again in midair.
+F: punch in the direction you face. Get close to the guard and land 5 punches to defeat them. You can punch again after a short cooldown.
+J: shoot in the direction you face after collecting the gun.
+Hold Z: zoom out to inspect the route ahead. Release Z to return to the normal view.
+
+[color=#efca84][b]GOLDEN KEYS AND COINS[/b][/color]
+Touch the golden key to collect it. Each new level needs its own key.
+Touch spinning gold coins to collect them. Each coin is worth 100 points, shown in the Score counter. For example, 5 coins earn 500 points. Coins are optional; the key is required to escape. Each level offers more coins than the last, from 24 in Level 1 to 64 in Level 5. Look for high coin arcs, narrow bonus ledges, moving-platform rewards, and timed hazard crossings. These optional routes offer more points at greater risk.
+Your score accumulates across levels. Completing a level carries your points into the next level. Starting a new game resets the score to zero.
+You start each game with 3 lives, shown as three player faces at the top right. A face dims each time you lose a life. Every death costs 1 life and exactly 500 points. Your score can go below zero. Lives carry between levels. Reaching 10,000 points earns an extra life, with another at 20,000, 30,000, and every further 10,000-point milestone. Each milestone rewards only once per game, even if a death penalty lowers your score and you reach it again. Extra lives appear as additional player faces. Each new level and retry requires you to collect its golden key again.
+
+[color=#efca84][b]PLATFORMS AND JUMPS[/b][/color]
+Line up your jumps and aim for the middle of each landing. Ride moving platforms across wide gaps, then jump onto solid ground. Wait in a safe place if a platform is too far away.
+In Level 5, wooden platforms have a bright top edge and metal straps to mark the landing surface.
+
+[color=#efca84][b]GUN PICKUP[/b][/color]
+A gun is on an elevated ledge near the beginning of Level 3. Use the two small stone ledges to reach it, then touch it to collect it. Press J to fire in the direction you face. Shots stop at walls and can damage guards. The gun stays with you through normal deaths and later levels. Completing Level 3 also saves the collected gun with your checkpoint. A new game starts without a gun.
+
+[color=#efca84][b]ENERGY AND PICKUPS[/b][/color]
+In Levels 1, 3, 4, and 5, moving left or right slowly uses energy. Each jump also uses a small amount. Standing still or waiting on a moving platform does not use energy, but does not refill it. Reaching zero energy costs 1 life and 500 points.
+Levels 1, 3, 4, and 5 each have one glowing green battery around the middle of the level. Collect it to restore 25 energy, up to a maximum of 100. Every level and retry starts with full energy. Pickups return when you retry the level.
+Level 2 keeps its five-punch health system: moving and jumping do not drain health. Level 2 has no battery pickups. In the other levels, full-energy players leave pickups available for later.
+
+[color=#efca84][b]SECURITY GUARD[/b][/color]
+A guard patrols near the Level 2 exit. Face them and press F to punch. The guard flashes red before striking; move or jump away, or interrupt the attack with a punch. You can take 5 guard punches per life. The green PLAYER energy bar at the top shows your remaining health. The red GUARD bar shows the guard's health. Each landed punch removes 1 health, with brief protection afterward. The fifth punch costs 1 life and 500 points, then you restart with full health if you have lives left. Other hazards remain instantly fatal. Defeat the guard and collect the golden key to use the exit.
+
+[color=#efca84][b]TRAPS AND HAZARDS[/b][/color]
+Spikes: touching them is fatal. Jump over them or choose a safe route.
+Lasers: watch the warning, then cross while the beam is off. An active beam is fatal, even if it switches on while you are standing in it.
+Fire vents in Level 5: sparks warn that flames are about to rise. Wait for the flames to stop or jump clear of them.
+Water pools in Level 5: falling into the water is fatal. Use the platforms to cross.
+Water jet in Level 5: warning spray appears before the jet fires. Time your crossing during its quiet period or jump clear of the active spray.
+Falling off the level or entering a kill zone also restarts the level.
+
+[color=#efca84][b]WHEN YOU DIE[/b][/color]
+If you have lives remaining, you restart the current level from its starting position after losing 1 life and 500 points. Platforms, hazards, and the golden key reset. Your remaining score carries on, and coins you already collected stay collected so each coin can only award points once per level. Collect the key again before heading to the exit.
+When all your lives, including any bonus lives, are lost, the Game Over screen shows your final score. Completing Level 3 unlocks a checkpoint at the start of Level 3. Individual deaths in Level 4 or Level 5 restart that same level and cost 1 life and 500 points. You only return to the Level 3 checkpoint after losing all remaining lives and choosing Continue on the Game Over screen. After a Game Over, select Continue from Level 3 to retry from that checkpoint with 3 lives, full energy, and a score of zero. Before reaching the checkpoint, Try Again restarts at Level 1. Deaths with lives remaining always restart the current level. Starting a new game from the main menu clears the checkpoint and begins at Level 1.
+
+[color=#efca84][b]TIPS FOR A SUCCESSFUL ESCAPE[/b][/color]
+Use Z to plan your next few jumps. Watch a full hazard cycle before moving. Pause on safe platforms between obstacles, and focus on reaching the exit before chasing risky coins. There is no countdown timer.
+
+Scroll to read all instructions. Select Back or press Escape to return to the menu."
+fit_content = true
+scroll_active = false
 
 [node name="BackButton" type="Button" parent="HowPanel/VBox" unique_id=398539140]
+script = ExtResource("button_motion")
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
-text = "Back"
+text = "BACK TO MENU"
+
+[node name="LivesDisplay" parent="." unique_id=1048170911 instance=ExtResource("lives_display")]

@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/security_guard.gd" id="script"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/Free 3 Cyberpunk Sprites Pixel Art/3 Cyborg/Cyborg_idle.png" id="idle"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/Free 3 Cyberpunk Sprites Pixel Art/3 Cyborg/Cyborg_run.png" id="run"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/Free 3 Cyberpunk Sprites Pixel Art/3 Cyborg/Cyborg_attack1.png" id="attack"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/Free 3 Cyberpunk Sprites Pixel Art/3 Cyborg/Cyborg_hurt.png" id="hurt"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/Free 3 Cyberpunk Sprites Pixel Art/3 Cyborg/Cyborg_death.png" id="death"]
+
+[sub_resource type="AtlasTexture" id="idle0"]
+atlas = ExtResource("idle")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="idle1"]
+atlas = ExtResource("idle")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="idle2"]
+atlas = ExtResource("idle")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="idle3"]
+atlas = ExtResource("idle")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="run0"]
+atlas = ExtResource("run")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="run1"]
+atlas = ExtResource("run")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="run2"]
+atlas = ExtResource("run")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="run3"]
+atlas = ExtResource("run")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="run4"]
+atlas = ExtResource("run")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="run5"]
+atlas = ExtResource("run")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="attack0"]
+atlas = ExtResource("attack")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="attack1"]
+atlas = ExtResource("attack")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="attack2"]
+atlas = ExtResource("attack")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="attack3"]
+atlas = ExtResource("attack")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="attack4"]
+atlas = ExtResource("attack")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="attack5"]
+atlas = ExtResource("attack")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="hurt0"]
+atlas = ExtResource("hurt")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="hurt1"]
+atlas = ExtResource("hurt")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="death0"]
+atlas = ExtResource("death")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="death1"]
+atlas = ExtResource("death")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="death2"]
+atlas = ExtResource("death")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="death3"]
+atlas = ExtResource("death")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="death4"]
+atlas = ExtResource("death")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="death5"]
+atlas = ExtResource("death")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("idle0")}, {"duration": 1.0, "texture": SubResource("idle1")}, {"duration": 1.0, "texture": SubResource("idle2")}, {"duration": 1.0, "texture": SubResource("idle3")}], "loop": true, "name": &"idle", "speed": 6.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("run0")}, {"duration": 1.0, "texture": SubResource("run1")}, {"duration": 1.0, "texture": SubResource("run2")}, {"duration": 1.0, "texture": SubResource("run3")}, {"duration": 1.0, "texture": SubResource("run4")}, {"duration": 1.0, "texture": SubResource("run5")}], "loop": true, "name": &"run", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("attack0")}, {"duration": 1.0, "texture": SubResource("attack1")}, {"duration": 1.0, "texture": SubResource("attack2")}, {"duration": 1.0, "texture": SubResource("attack3")}, {"duration": 1.0, "texture": SubResource("attack4")}, {"duration": 1.0, "texture": SubResource("attack5")}], "loop": false, "name": &"attack", "speed": 20.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("hurt0")}, {"duration": 1.0, "texture": SubResource("hurt1")}], "loop": false, "name": &"hurt", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("death0")}, {"duration": 1.0, "texture": SubResource("death1")}, {"duration": 1.0, "texture": SubResource("death2")}, {"duration": 1.0, "texture": SubResource("death3")}, {"duration": 1.0, "texture": SubResource("death4")}, {"duration": 1.0, "texture": SubResource("death5")}], "loop": false, "name": &"death", "speed": 8.0}]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(16, 32)
+
+[node name="SecurityGuard" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("frames")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8)
+shape = SubResource("body")
+
+[node name="AlertLabel" type="Label" parent="."]
+offset_left = -48.0
+offset_top = -36.0
+offset_right = 48.0
+offset_bottom = -16.0
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.12, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+text = ""

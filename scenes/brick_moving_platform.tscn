@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/brick_platform_visual.gd" id="brick_visual"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pu3f8"]
+size = Vector2(57.5, 6)
+
+[node name="platform" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+script = ExtResource("brick_visual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(8, 0)
+shape = SubResource("RectangleShape2D_pu3f8")

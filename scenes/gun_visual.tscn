@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[node name="GunVisual" type="Node2D"]
+
+[node name="Outline" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-13, -5, 17, -5, 17, 2, 3, 2, 0, 11, -8, 11, -6, 2, -13, 2)
+color = Color(0.07, 0.09, 0.12, 1)
+
+[node name="Slide" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-11, -4, 15, -4, 15, 0, -11, 0)
+color = Color(0.52, 0.64, 0.72, 1)
+
+[node name="Highlight" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-10, -4, 14, -4, 14, -2, -10, -2)
+color = Color(0.86, 0.92, 0.94, 1)
+
+[node name="Grip" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-5, 1, 1, 1, -1, 9, -6, 9)
+color = Color(0.43, 0.28, 0.18, 1)
+
+[node name="Sight" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(10, -7, 13, -7, 13, -5, 10, -5)
+color = Color(1, 0.73, 0.28, 1)

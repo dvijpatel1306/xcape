@@ -1,56 +1,62 @@
 [gd_scene format=3 uid="uid://cxkr34tno8v4q"]
 
 [ext_resource type="Script" uid="uid://dda7ic0yi66n7" path="res://scripts/money.gd" id="1_dia0j"]
-[ext_resource type="Texture2D" uid="uid://reswxorlgstf" path="res://assets/tileset/prison-tileset-pixel-art-assets/4 Animated objects/Money.png" id="2_7xgx0"]
+[ext_resource type="Texture2D" uid="uid://mal4l6x3fpli" path="res://assets/sprites/brackeys_platformer_assets/sprites/coin.png" id="coin"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6q70k"]
-atlas = ExtResource("2_7xgx0")
-region = Rect2(0, 0, 24, 24)
+[sub_resource type="AtlasTexture" id="CoinFrame0"]
+atlas = ExtResource("coin")
+region = Rect2(0, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rdbfl"]
-atlas = ExtResource("2_7xgx0")
-region = Rect2(24, 0, 24, 24)
+[sub_resource type="AtlasTexture" id="CoinFrame1"]
+atlas = ExtResource("coin")
+region = Rect2(16, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_deygv"]
-atlas = ExtResource("2_7xgx0")
-region = Rect2(48, 0, 24, 24)
+[sub_resource type="AtlasTexture" id="CoinFrame2"]
+atlas = ExtResource("coin")
+region = Rect2(32, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_iak8e"]
-atlas = ExtResource("2_7xgx0")
-region = Rect2(72, 0, 24, 24)
+[sub_resource type="AtlasTexture" id="CoinFrame3"]
+atlas = ExtResource("coin")
+region = Rect2(48, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qwpq8"]
-atlas = ExtResource("2_7xgx0")
-region = Rect2(96, 0, 24, 24)
+[sub_resource type="AtlasTexture" id="CoinFrame4"]
+atlas = ExtResource("coin")
+region = Rect2(64, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hd7xm"]
-atlas = ExtResource("2_7xgx0")
-region = Rect2(120, 0, 24, 24)
+[sub_resource type="AtlasTexture" id="CoinFrame5"]
+atlas = ExtResource("coin")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="CoinFrame6"]
+atlas = ExtResource("coin")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="CoinFrame7"]
+atlas = ExtResource("coin")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="CoinFrame8"]
+atlas = ExtResource("coin")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="CoinFrame9"]
+atlas = ExtResource("coin")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="CoinFrame10"]
+atlas = ExtResource("coin")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="CoinFrame11"]
+atlas = ExtResource("coin")
+region = Rect2(176, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pu3f8"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6q70k")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rdbfl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_deygv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iak8e")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qwpq8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hd7xm")
-}],
-"loop": 1,
+"frames": [{"duration": 1.0, "texture": SubResource("CoinFrame0")}, {"duration": 1.0, "texture": SubResource("CoinFrame1")}, {"duration": 1.0, "texture": SubResource("CoinFrame2")}, {"duration": 1.0, "texture": SubResource("CoinFrame3")}, {"duration": 1.0, "texture": SubResource("CoinFrame4")}, {"duration": 1.0, "texture": SubResource("CoinFrame5")}, {"duration": 1.0, "texture": SubResource("CoinFrame6")}, {"duration": 1.0, "texture": SubResource("CoinFrame7")}, {"duration": 1.0, "texture": SubResource("CoinFrame8")}, {"duration": 1.0, "texture": SubResource("CoinFrame9")}, {"duration": 1.0, "texture": SubResource("CoinFrame10")}, {"duration": 1.0, "texture": SubResource("CoinFrame11")}],
+"loop": true,
 "name": &"spin",
-"speed": 6.0
+"speed": 12.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pu3f8"]
@@ -61,10 +67,10 @@ script = ExtResource("1_dia0j")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1824318222]
 texture_filter = 1
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_pu3f8")
 animation = &"spin"
 autoplay = "spin"
-frame_progress = 0.26858118
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=349541770]
 position = Vector2(-0.6793438, -0.14200237)
