@@ -19,7 +19,7 @@ func _run():
 	var state = root.get_node("GameState")
 	for path in state.LEVELS:
 		var check_level = load(path).instantiate()
-		_check(check_level.find_children("EnergyPickup*", "Area2D", true, false).size() == 1, "Every level must have exactly one energy pickup: " + path)
+		_check(check_level.find_children("EnergyPickup*", "Area2D", true, false).size() == (0 if path == "res://scenes/level_2.tscn" else 1), "Level 2 must have no battery; other levels must have one: " + path)
 		_check(check_level.get_node("player").movement_energy_enabled == (path != "res://scenes/level_2.tscn"), "Only Level 2 must disable movement energy.")
 		check_level.free()
 	var combat_level = load("res://scenes/level_2.tscn").instantiate()

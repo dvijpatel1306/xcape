@@ -16,6 +16,8 @@ func _ready():
 	$Center/Panel/VBox/TryAgain.pressed.connect(_try_again)
 	$Center/Panel/VBox/MainMenu.pressed.connect(_main_menu)
 	$Center/Panel/VBox/TryAgain.grab_focus()
+	$Center/Panel.modulate.a = 0.0
+	create_tween().tween_property($Center/Panel, "modulate:a", 1.0, 0.3)
 
 func _try_again():
 	GameState.retry_game()
