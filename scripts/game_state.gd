@@ -90,9 +90,9 @@ func finish_level():
 		return
 	# Resolve the scene as well so testing a level with F6 advances correctly.
 	current_level = LEVELS.find(get_tree().current_scene.scene_file_path) + 1
-	# Clearing Level 3 saves the beginning of Level 4 for Game Over retries.
+	# Once Level 3 is cleared, Game Over retries return there.
 	if current_level == 3:
-		checkpoint_level = 3
+		checkpoint_level = 2
 		checkpoint_has_gun = has_gun
 	has_key = false
 	collected_coins.clear()
