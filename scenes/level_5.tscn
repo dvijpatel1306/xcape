@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fw0ilnudo3gm"]
 
 [ext_resource type="Script" uid="uid://dlvpxtu3n4nxd" path="res://scripts/background.gd" id="3_5newe"]
-[ext_resource type="PackedScene" path="res://scenes/brick_platform.tscn" id="bonus_platform"]
+[ext_resource type="PackedScene" path="res://scenes/wood_platform.tscn" id="bonus_platform"]
 [ext_resource type="Script" uid="uid://dqv73jtb666ox" path="res://scripts/camera_2d.gd" id="camera"]
 [ext_resource type="Script" uid="uid://m3o2ii3ko58j" path="res://scripts/cash_label.gd" id="cash"]
 [ext_resource type="PackedScene" uid="uid://cb5dm7pi7ds2v" path="res://scenes/exitdoor.tscn" id="door"]
@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
 [ext_resource type="PackedScene" uid="uid://cxkr34tno8v4q" path="res://scenes/money.tscn" id="money"]
 [ext_resource type="Script" uid="uid://drguqmu02ovs7" path="res://scripts/platform_motion.gd" id="motion"]
-[ext_resource type="PackedScene" path="res://scenes/brick_moving_platform.tscn" id="moving"]
+[ext_resource type="PackedScene" path="res://scenes/wood_moving_platform.tscn" id="moving"]
 [ext_resource type="Texture2D" uid="uid://vl8jys85fux5" path="res://assets/backgrounds/level_6_nature.png" id="nature"]
 [ext_resource type="PackedScene" uid="uid://13lr178hln2s" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" uid="uid://dq68p1rpu4s1w" path="res://scenes/spikes.tscn" id="spikes"]

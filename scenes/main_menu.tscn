@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dudaw0r10aawg" path="res://assets/sprites/xcape logo/xcape_logo.png" id="2_ekxnf"]
 [ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
 
+[ext_resource type="Texture2D" path="res://assets/backgrounds/main_menu_prison_freedom.png" id="menu_background"]
+
 [sub_resource type="StyleBoxFlat" id="HowPanelStyle"]
 content_margin_left = 24.0
 content_margin_top = 20.0
@@ -29,14 +31,26 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l6cm7")
 
-[node name="Background" type="ColorRect" parent="." unique_id=529536343]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.08235294, 0.3647059, 0.40784314, 1)
+mouse_filter = 2
+texture_filter = 1
+texture = ExtResource("menu_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackgroundShade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.015, 0.025, 0.045, 0.18)
 
 [node name="VBox" type="VBoxContainer" parent="." unique_id=688326426]
 layout_mode = 1
@@ -127,7 +141,7 @@ You start each game with 3 lives, shown as three player faces at the top right. 
 
 [b]PLATFORMS AND JUMPS[/b]
 Line up your jumps and aim for the middle of each landing. Ride moving platforms across wide gaps, then jump onto solid ground. Wait in a safe place if a platform is too far away.
-In Level 5, red-brick platforms have a bright top edge to mark the landing surface.
+In Level 5, wooden platforms have a bright top edge and metal straps to mark the landing surface.
 
 [b]GUN PICKUP[/b]
 A gun is on an elevated ledge near the beginning of Level 3. Use the two small stone ledges to reach it, then touch it to collect it. Press J to fire in the direction you face. Shots stop at walls and can damage guards. The gun stays with you through normal deaths and later levels. Completing Level 3 also saves the collected gun with your checkpoint. A new game starts without a gun.
