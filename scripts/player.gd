@@ -142,7 +142,7 @@ func _update_gun_visual():
 	gun_visual.visible = GameState.has_gun and not is_dead
 	var facing := -1.0 if anim.flip_h else 1.0
 	gun_visual.position = Vector2(facing * 14.0, 7)
-	gun_visual.scale.x = facing
+	gun_visual.scale = Vector2(facing * 0.6, 0.6)
 
 func _shoot_gun():
 	if not GameState.has_gun or is_dead or shoot_cooldown > 0.0 or hurt_time > 0.0:
