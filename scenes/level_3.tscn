@@ -240,9 +240,6 @@ position = Vector2(984, 256)
 [node name="Money5" parent="Pickups" unique_id=1145533046 instance=ExtResource("money")]
 position = Vector2(1224, 256)
 
-[node name="EnergyPickup1" parent="Pickups" unique_id=1590771139 instance=ExtResource("energy_pickup")]
-position = Vector2(224, 292)
-
 [node name="EnergyPickup2" parent="Pickups" unique_id=1118512995 instance=ExtResource("energy_pickup")]
 position = Vector2(832, 292)
 
