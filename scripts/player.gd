@@ -10,6 +10,8 @@ const MAX_HEALTH = 5
 const MAX_ENERGY = 100.0
 const MOVE_ENERGY_PER_SECOND = 1.5
 const JUMP_ENERGY_COST = 3.0
+const BULLET_SCENE = preload("res://scenes/player_bullet.tscn")
+const GUN_VISUAL_SCENE = preload("res://scenes/gun_visual.tscn")
 
 @export var movement_energy_enabled: bool = true
 
@@ -24,14 +26,22 @@ var energy: float = MAX_ENERGY
 var damage_locked: bool = false
 var hurt_time: float = 0.0
 var attack_id: int = 0
+var shoot_cooldown: float = 0.0
+var gun_visual: Node2D
 
 
 func _ready():
 	add_to_group("player")
 	spawn_position = global_position
 	anim.offset.x = SPRITE_SHIFT
+	gun_visual = GUN_VISUAL_SCENE.instantiate()
+	gun_visual.name = "HeldGun"
+	add_child(gun_visual)
+	_update_gun_visual()
 
 func _physics_process(delta):
+	shoot_cooldown = maxf(0.0, shoot_cooldown - delta)
+	_update_gun_visual()
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	hurt_time = maxf(0.0, hurt_time - delta)
 	if is_dead:
@@ -121,6 +131,30 @@ func update_animation(direction):
 func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F:
 		_start_attack()
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_J:
+		_shoot_gun()
+
+func equip_gun():
+	GameState.has_gun = true
+	_update_gun_visual()
+
+func _update_gun_visual():
+	gun_visual.visible = GameState.has_gun and not is_dead
+	var facing := -1.0 if anim.flip_h else 1.0
+	gun_visual.position = Vector2(facing * 14.0, 7)
+	gun_visual.scale.x = facing
+
+func _shoot_gun():
+	if not GameState.has_gun or is_dead or shoot_cooldown > 0.0 or hurt_time > 0.0:
+		return
+	shoot_cooldown = 0.3
+	var facing := -1.0 if anim.flip_h else 1.0
+	var bullet = BULLET_SCENE.instantiate()
+	bullet.direction = facing
+	bullet.shooter_rid = get_rid()
+	bullet.shot_origin = global_position + Vector2(0, 7)
+	get_tree().current_scene.add_child(bullet)
+	bullet.global_position = global_position + Vector2(facing * 30.0, 7)
 
 func _start_attack():
 	if is_dead or is_attacking or attack_cooldown > 0.0 or hurt_time > 0.0:
@@ -160,6 +194,7 @@ func die(play_animation = true):
 	if is_dead:
 		return
 	is_dead = true
+	gun_visual.visible = false
 	health = 0
 	energy = 0.0
 	anim.modulate = Color.WHITE

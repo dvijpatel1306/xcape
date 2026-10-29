@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://cxkr34tno8v4q" path="res://scenes/money.tscn" id="money"]
 [ext_resource type="PackedScene" uid="uid://13lr178hln2s" path="res://scenes/player.tscn" id="player"]
 
+[ext_resource type="PackedScene" path="res://scenes/gun_pickup.tscn" id="gun_pickup"]
+
 [node name="Level3" type="Node2D" unique_id=527754996]
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=264643432]
@@ -280,3 +282,16 @@ text = "Level 3 - Laser Corridor"
 
 [node name="EnergyDisplay" parent="HUD" unique_id=653571431 instance=ExtResource("energy_display")]
 anchors_preset = 5
+
+[node name="GunLedges" type="Node2D" parent="World"]
+
+[node name="LowerLedge" parent="World/GunLedges" instance=ExtResource("bonus_platform")]
+position = Vector2(112, 272)
+scale = Vector2(0.75, 1)
+
+[node name="UpperLedge" parent="World/GunLedges" instance=ExtResource("bonus_platform")]
+position = Vector2(176, 228)
+scale = Vector2(0.75, 1)
+
+[node name="GunPickup" parent="Pickups" instance=ExtResource("gun_pickup")]
+position = Vector2(176, 204)

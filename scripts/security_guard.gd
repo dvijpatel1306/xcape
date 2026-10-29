@@ -85,6 +85,14 @@ func receive_hit(player: CharacterBody2D):
 	var direction := -1.0 if player.get_node("AnimatedSprite2D").flip_h else 1.0
 	if absf(offset.x) > 48.0 or absf(offset.y) > 30.0 or offset.x * direction < -4.0:
 		return
+	_take_damage()
+
+func receive_projectile_hit():
+	if health <= 0 or stun_time > 0.0:
+		return
+	_take_damage()
+
+func _take_damage():
 	health -= 1
 	attack_token += 1
 	attacking = false

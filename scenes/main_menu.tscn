@@ -116,6 +116,7 @@ Escape through five increasingly difficult levels. Find the golden key in each l
 Left / Right Arrow: move left or right.
 Space or Up Arrow: jump while standing on a platform. You cannot jump again in midair.
 F: punch in the direction you face. Get close to the guard and land 5 punches to defeat them. You can punch again after a short cooldown.
+J: shoot in the direction you face after collecting the gun.
 Hold Z: zoom out to inspect the route ahead. Release Z to return to the normal view.
 
 [b]GOLDEN KEYS AND COINS[/b]
@@ -127,6 +128,9 @@ You start each game with 3 lives, shown as three player faces at the top right. 
 [b]PLATFORMS AND JUMPS[/b]
 Line up your jumps and aim for the middle of each landing. Ride moving platforms across wide gaps, then jump onto solid ground. Wait in a safe place if a platform is too far away.
 In Level 5, red-brick platforms have a bright top edge to mark the landing surface.
+
+[b]GUN PICKUP[/b]
+A gun is on an elevated ledge near the beginning of Level 3. Use the two small stone ledges to reach it, then touch it to collect it. Press J to fire in the direction you face. Shots stop at walls and can damage guards. The gun stays with you through normal deaths and later levels. Completing Level 3 also saves the collected gun with your checkpoint. A new game starts without a gun.
 
 [b]ENERGY AND PICKUPS[/b]
 In Levels 1, 3, 4, and 5, moving left or right slowly uses energy. Each jump also uses a small amount. Standing still or waiting on a moving platform does not use energy, but does not refill it. Reaching zero energy costs 1 life and 500 points.

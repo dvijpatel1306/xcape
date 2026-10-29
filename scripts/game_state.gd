@@ -17,6 +17,8 @@ const EXTRA_LIFE_SCORE = 10000
 
 var current_level = 0
 var checkpoint_level: int = 0
+var checkpoint_has_gun: bool = false
+var has_gun: bool = false
 var has_key = false
 var coins = 0
 var deaths = 0
@@ -64,6 +66,7 @@ func restart_after_death():
 
 func start_game():
 	checkpoint_level = 0
+	checkpoint_has_gun = false
 	_start_at_level(0)
 
 func retry_game():
@@ -71,6 +74,7 @@ func retry_game():
 
 func _start_at_level(level_index: int):
 	current_level = level_index
+	has_gun = checkpoint_has_gun if level_index > 0 and level_index == checkpoint_level else false
 	has_key = false
 	coins = 0
 	deaths = 0
@@ -89,6 +93,7 @@ func finish_level():
 	# Clearing Level 3 saves the beginning of Level 4 for Game Over retries.
 	if current_level == 3:
 		checkpoint_level = 3
+		checkpoint_has_gun = has_gun
 	has_key = false
 	collected_coins.clear()
 	var next_scene = MENU
