@@ -301,7 +301,7 @@ position = Vector2(1592, 216)
 
 
 [node name="EnergyPickup3" parent="Pickups" unique_id=1958639671 instance=ExtResource("energy_pickup")]
-position = Vector2(1610, 220)
+position = Vector2(1008, 212)
 
 [node name="Exitdoor" parent="." unique_id=2009210721 instance=ExtResource("door")]
 position = Vector2(1650, 211)

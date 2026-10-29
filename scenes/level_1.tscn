@@ -879,4 +879,4 @@ drag_bottom_margin = 0.3
 script = ExtResource("10_1kice")
 
 [node name="EnergyPickup4" parent="Pickups" unique_id=1607627135 instance=ExtResource("energy_pickup")]
-position = Vector2(836, -177)
+position = Vector2(406, -155)
