@@ -56,7 +56,7 @@ func _physics_process(delta):
 		velocity += get_gravity() * delta
 
 	# jump with space bar or up arrow
-	if (Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("ui_up")) and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 		Sound.play("jump")
 		_spend_energy(JUMP_ENERGY_COST)
@@ -64,7 +64,7 @@ func _physics_process(delta):
 			return
 
 	# left and right
-	var direction = Input.get_axis("ui_left", "ui_right")
+	var direction = Input.get_axis("move_left", "move_right")
 	if direction != 0:
 		velocity.x = direction * SPEED
 		anim.flip_h = direction < 0
@@ -126,9 +126,9 @@ func update_animation(direction):
 		anim.play("idle")
 
 func _unhandled_input(event):
-	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F:
+	if event.is_action_pressed("punch"):
 		_start_attack()
-	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_J:
+	if event.is_action_pressed("shoot"):
 		_shoot_gun()
 
 func equip_gun():

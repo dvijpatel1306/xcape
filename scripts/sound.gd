@@ -12,8 +12,11 @@ const SFX = {
 	"click": "click.wav",
 }
 
+const MUSIC_BASE_DB = -10.0
+
 var streams = {}
 var music_player
+var sfx_offset_db: float = 0.0   # set by Settings
 
 func _ready():
 	for key in SFX:
@@ -23,7 +26,7 @@ func _ready():
 		else:
 			push_warning("Missing sound: " + p)
 	music_player = AudioStreamPlayer.new()
-	music_player.volume_db = -10.0
+	music_player.volume_db = MUSIC_BASE_DB
 	add_child(music_player)
 	var m = PATH + "music.ogg"
 	if ResourceLoader.exists(m):
@@ -35,7 +38,7 @@ func play(sound_name, volume_db = 0.0):
 		return
 	var p = AudioStreamPlayer.new()
 	p.stream = streams[sound_name]
-	p.volume_db = volume_db
+	p.volume_db = volume_db + sfx_offset_db
 	add_child(p)
 	p.play()
 	p.finished.connect(p.queue_free)

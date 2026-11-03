@@ -10,6 +10,6 @@ func _ready():
 
 func _process(delta):
 	var target = normal_zoom
-	if Input.is_key_pressed(KEY_Z):
+	if Input.is_action_pressed("zoom"):
 		target = normal_zoom * ZOOM_OUT_AMOUNT
 	zoom = zoom.lerp(target, ZOOM_SPEED * delta)
