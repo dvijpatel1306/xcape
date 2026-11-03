@@ -8,13 +8,12 @@
 [ext_resource type="PackedScene" uid="uid://cb5dm7pi7ds2v" path="res://scenes/exitdoor.tscn" id="door"]
 [ext_resource type="PackedScene" path="res://scenes/energy_display.tscn" id="energy_display"]
 [ext_resource type="PackedScene" path="res://scenes/energy_pickup.tscn" id="energy_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/gun_pickup.tscn" id="gun_pickup"]
 [ext_resource type="PackedScene" uid="uid://dy2oa7gf52yyu" path="res://scenes/key.tscn" id="key"]
 [ext_resource type="PackedScene" uid="uid://dk8uydvnstrcf" path="res://scenes/laser.tscn" id="laser"]
 [ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
 [ext_resource type="PackedScene" uid="uid://cxkr34tno8v4q" path="res://scenes/money.tscn" id="money"]
 [ext_resource type="PackedScene" uid="uid://13lr178hln2s" path="res://scenes/player.tscn" id="player"]
-
-[ext_resource type="PackedScene" path="res://scenes/gun_pickup.tscn" id="gun_pickup"]
 
 [node name="Level3" type="Node2D" unique_id=527754996]
 
@@ -191,6 +190,16 @@ position = Vector2(18.667, -55.5)
 [node name="BonusCoin014" parent="World/BonusRoutes/BonusLedge2/BonusCoins2" unique_id=1901597453 instance=ExtResource("money")]
 position = Vector2(28, -32)
 
+[node name="GunLedges" type="Node2D" parent="World" unique_id=38448902]
+
+[node name="LowerLedge" parent="World/GunLedges" unique_id=1452129437 instance=ExtResource("bonus_platform")]
+position = Vector2(112, 272)
+scale = Vector2(0.75, 1)
+
+[node name="UpperLedge" parent="World/GunLedges" unique_id=1269190450 instance=ExtResource("bonus_platform")]
+position = Vector2(176, 228)
+scale = Vector2(0.75, 1)
+
 [node name="Hazards" type="Node2D" parent="." unique_id=1815129397]
 
 [node name="Laser1" parent="Hazards" unique_id=8809482 instance=ExtResource("laser")]
@@ -240,9 +249,11 @@ position = Vector2(984, 256)
 [node name="Money5" parent="Pickups" unique_id=1145533046 instance=ExtResource("money")]
 position = Vector2(1224, 256)
 
-
 [node name="EnergyPickup3" parent="Pickups" unique_id=1333416783 instance=ExtResource("energy_pickup")]
 position = Vector2(704, 292)
+
+[node name="GunPickup" parent="Pickups" unique_id=810140362 instance=ExtResource("gun_pickup")]
+position = Vector2(176, 204)
 
 [node name="Exitdoor" parent="." unique_id=959819300 instance=ExtResource("door")]
 position = Vector2(1290, 251)
@@ -277,16 +288,3 @@ text = "Level 3 - Laser Corridor"
 
 [node name="EnergyDisplay" parent="HUD" unique_id=653571431 instance=ExtResource("energy_display")]
 anchors_preset = 5
-
-[node name="GunLedges" type="Node2D" parent="World"]
-
-[node name="LowerLedge" parent="World/GunLedges" instance=ExtResource("bonus_platform")]
-position = Vector2(112, 272)
-scale = Vector2(0.75, 1)
-
-[node name="UpperLedge" parent="World/GunLedges" instance=ExtResource("bonus_platform")]
-position = Vector2(176, 228)
-scale = Vector2(0.75, 1)
-
-[node name="GunPickup" parent="Pickups" instance=ExtResource("gun_pickup")]
-position = Vector2(176, 204)

@@ -15,6 +15,21 @@ const TOPICS = [
 	["TIPS", "[color=#efca84][b]TIPS FOR A SUCCESSFUL ESCAPE[/b][/color]\n\n- Hold Z to plan your next few jumps.\n- Watch a full hazard cycle before you move.\n- Stop on safe platforms between obstacles.\n- Get to the exit first. Only chase risky coins if you feel good about it.\n- There is no countdown timer, so take your time."],
 ]
 
+const LOGO_SHADER = """
+shader_type canvas_item;
+void vertex() {
+	VERTEX.y += sin(TIME * 1.6) * 3.0;
+}
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	float sweep = fract(TIME / 5.0) * 2.4 - 0.7;
+	float d = UV.x + UV.y * 0.35 - sweep;
+	float band = smoothstep(0.10, 0.0, abs(d));
+	COLOR = vec4(c.rgb + vec3(1.0, 0.93, 0.75) * band * 0.9, c.a);
+}
+"""
+
+const NightBackground = preload("res://scripts/night_background.gd")
 const ICON_NAMES = ["mission", "controls", "keys", "score", "energy", "platforms", "gun", "guard", "traps", "die", "tips"]
 const ICON_FOLDER = "res://assets/ui/icons/"
 
@@ -33,6 +48,17 @@ var music_mute_button: Button
 var sfx_mute_button: Button
 
 func _ready():
+	# animated night background behind everything
+	var night := NightBackground.new()
+	add_child(night)
+	night.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	move_child(night, 0)
+	$Background.visible = false
+	$BackgroundShade.visible = false
+	var card_style := $MenuCard.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+	card_style.bg_color.a = 0.4
+	card_style.shadow_color.a = 0.2
+	$MenuCard.add_theme_stylebox_override("panel", card_style)
 	$VBox/StartButton.pressed.connect(_on_start)
 	$VBox/HowButton.pressed.connect(_on_how)
 	$VBox/QuitButton.visible = false   # replaced by the small exit icon
@@ -41,12 +67,39 @@ func _ready():
 	_build_icon_row()
 	_build_controls_panel()
 	_build_audio_panel()
+	_animate_menu()
 	$VBox/StartButton.grab_focus()
 	$VBox.modulate.a = 0.0
 	$MenuCard.modulate.a = 0.0
 	var intro := create_tween().set_parallel(true)
 	intro.tween_property($VBox, "modulate:a", 1.0, 0.35)
 	intro.tween_property($MenuCard, "modulate:a", 1.0, 0.35)
+
+# Menu animations: logo floats and shines, items slide in one by one,
+# and the start button gently glows.
+func _animate_menu():
+	var sh := Shader.new()
+	sh.code = LOGO_SHADER
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	$VBox/Logo.material = mat
+
+	var delay := 0.15
+	for child in $VBox.get_children():
+		if not (child is Control) or not child.visible:
+			continue
+		child.modulate.a = 0.0
+		var t := create_tween()
+		t.tween_interval(delay)
+		t.tween_property(child, "modulate:a", 1.0, 0.45).set_trans(Tween.TRANS_SINE)
+		delay += 0.12
+
+	var start: Button = $VBox/StartButton
+	var glow := create_tween().set_loops()
+	glow.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	glow.tween_interval(1.5)
+	glow.tween_property(start, "self_modulate", Color(1.25, 1.15, 0.9), 0.9)
+	glow.tween_property(start, "self_modulate", Color.WHITE, 0.9)
 
 # Builds the topic buttons on the left and the detail box on the right.
 # The old long scrolling text in the scene is hidden.
