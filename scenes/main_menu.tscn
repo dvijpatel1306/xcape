@@ -2,30 +2,11 @@
 
 [ext_resource type="Script" uid="uid://5fpu4btd2mu8" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="Texture2D" uid="uid://dudaw0r10aawg" path="res://assets/sprites/xcape logo/xcape_logo.png" id="2_ekxnf"]
+[ext_resource type="Script" uid="uid://dmdiyakfc163v" path="res://scripts/menu_button.gd" id="button_motion"]
 [ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
-
-[ext_resource type="Texture2D" path="res://assets/backgrounds/main_menu_prison_freedom.png" id="menu_background"]
-
-[ext_resource type="Theme" path="res://themes/menu_theme.tres" id="menu_theme"]
-[ext_resource type="Theme" path="res://themes/menu_primary.tres" id="primary_theme"]
-
-[ext_resource type="Script" path="res://scripts/menu_button.gd" id="button_motion"]
-
-[sub_resource type="StyleBoxFlat" id="HowPanelStyle"]
-content_margin_left = 24.0
-content_margin_top = 20.0
-content_margin_right = 24.0
-content_margin_bottom = 20.0
-bg_color = Color(0.04, 0.075, 0.10, 0.98)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.78, 0.63, 0.36, 0.85)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+[ext_resource type="Texture2D" uid="uid://cj6r174yp8vik" path="res://assets/backgrounds/main_menu_prison_freedom.png" id="menu_background"]
+[ext_resource type="Theme" uid="uid://dc31ocduktjir" path="res://themes/menu_theme.tres" id="menu_theme"]
+[ext_resource type="Theme" uid="uid://ca6b86kviwulb" path="res://themes/menu_primary.tres" id="primary_theme"]
 
 [sub_resource type="StyleBoxFlat" id="MenuCardStyle"]
 content_margin_left = 28.0
@@ -40,11 +21,27 @@ border_width_bottom = 1
 border_color = Color(0.9, 0.72, 0.39, 0.8)
 corner_radius_top_left = 16
 corner_radius_top_right = 16
-corner_radius_bottom_left = 16
 corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 shadow_color = Color(0, 0, 0, 0.45)
 shadow_size = 24
 shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="HowPanelStyle"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.04, 0.075, 0.1, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.63, 0.36, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="MainMenu" type="Control" unique_id=1842414515]
 layout_mode = 3
@@ -56,7 +53,8 @@ grow_vertical = 2
 theme = ExtResource("menu_theme")
 script = ExtResource("1_l6cm7")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=272462285]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -64,20 +62,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture_filter = 1
 texture = ExtResource("menu_background")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="BackgroundShade" type="ColorRect" parent="."]
+[node name="BackgroundShade" type="ColorRect" parent="." unique_id=1541317501]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 color = Color(0.015, 0.025, 0.045, 0.25)
 
-[node name="MenuCard" type="Panel" parent="."]
+[node name="MenuCard" type="Panel" parent="." unique_id=1073252140]
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -114,36 +114,36 @@ texture = ExtResource("2_ekxnf")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Tagline" type="Label" parent="VBox"]
+[node name="Tagline" type="Label" parent="VBox" unique_id=943644559]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.82, 0.8, 1)
 theme_override_font_sizes/font_size = 18
-theme_override_colors/font_color = Color(0.76, 0.82, 0.80, 1)
 text = "Your escape starts here."
 horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="VBox" unique_id=1366878641]
-script = ExtResource("button_motion")
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
 theme = ExtResource("primary_theme")
 text = "START ESCAPE"
+script = ExtResource("button_motion")
 
 [node name="HowButton" type="Button" parent="VBox" unique_id=2057866983]
-script = ExtResource("button_motion")
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
 text = "HOW TO PLAY"
+script = ExtResource("button_motion")
 
 [node name="QuitButton" type="Button" parent="VBox" unique_id=1027812669]
-script = ExtResource("button_motion")
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
 text = "EXIT GAME"
+script = ExtResource("button_motion")
 
-[node name="Footer" type="Label" parent="VBox"]
+[node name="Footer" type="Label" parent="VBox" unique_id=135931617]
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
 theme_override_colors/font_color = Color(0.7, 0.65, 0.51, 1)
+theme_override_font_sizes/font_size = 13
 text = "FIVE LEVELS. ONE WAY OUT."
 horizontal_alignment = 1
 
@@ -231,9 +231,19 @@ fit_content = true
 scroll_active = false
 
 [node name="BackButton" type="Button" parent="HowPanel/VBox" unique_id=398539140]
-script = ExtResource("button_motion")
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "BACK TO MENU"
+script = ExtResource("button_motion")
 
 [node name="LivesDisplay" parent="." unique_id=1048170911 instance=ExtResource("lives_display")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 140.0
+offset_bottom = 54.0
+grow_horizontal = 1
