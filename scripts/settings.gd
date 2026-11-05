@@ -19,13 +19,39 @@ var music_muted: bool = false
 var sfx_muted: bool = false
 var keys = {}                   # action name -> list of keycodes
 
+const SFX_BUS = "SFX"
+
 func _ready():
+	_setup_sfx_bus()
 	for action in ACTIONS:
 		keys[action] = ACTIONS[action][1].duplicate()
 	_load()
 	for action in ACTIONS:
 		_apply_action(action)
 	apply_audio.call_deferred()
+
+# Every sound effect player in the game goes on its own SFX bus, so muting
+# and volume work for all of them, including lasers and anything added later.
+func _setup_sfx_bus():
+	if AudioServer.get_bus_index(SFX_BUS) == -1:
+		AudioServer.add_bus()
+		var idx := AudioServer.bus_count - 1
+		AudioServer.set_bus_name(idx, SFX_BUS)
+		AudioServer.set_bus_send(idx, "Master")
+	get_tree().node_added.connect(_on_node_added)
+	_move_existing_players(get_tree().root)
+
+func _move_existing_players(node: Node):
+	_on_node_added(node)
+	for c in node.get_children():
+		_move_existing_players(c)
+
+func _on_node_added(node: Node):
+	if not (node is AudioStreamPlayer or node is AudioStreamPlayer2D or node is AudioStreamPlayer3D):
+		return
+	if node == Sound.music_player:
+		return
+	node.bus = SFX_BUS
 
 func get_label(action: String) -> String:
 	return ACTIONS[action][0]
@@ -75,14 +101,16 @@ func set_sfx_muted(value: bool):
 	save()
 
 func apply_audio():
+	Sound.music_player.stream_paused = music_muted   # fully stops the music while muted
 	if music_muted:
 		Sound.music_player.volume_db = -80.0
 	else:
 		Sound.music_player.volume_db = Sound.MUSIC_BASE_DB + _to_db(music_volume)
-	if sfx_muted:
-		Sound.sfx_offset_db = -80.0
-	else:
-		Sound.sfx_offset_db = _to_db(sfx_volume)
+	var bus := AudioServer.get_bus_index(SFX_BUS)
+	if bus != -1:
+		AudioServer.set_bus_mute(bus, sfx_muted)
+		AudioServer.set_bus_volume_db(bus, _to_db(sfx_volume))
+	Sound.sfx_offset_db = 0.0   # the SFX bus handles volume now
 
 func _to_db(v: float) -> float:
 	if v <= 0.001:

@@ -100,21 +100,25 @@ func _build():
 	root.add_child(dim)
 
 	panel = PanelContainer.new()
-	panel.anchor_left = 0.27
-	panel.anchor_right = 0.73
-	panel.anchor_top = 0.1
-	panel.anchor_bottom = 0.9
+	# small box in the middle that only grows as big as what is inside it
+	panel.anchor_left = 0.5
+	panel.anchor_right = 0.5
+	panel.anchor_top = 0.5
+	panel.anchor_bottom = 0.5
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	panel.custom_minimum_size = Vector2(440, 0)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.04, 0.075, 0.1, 0.98)
 	style.border_color = Color(0.78, 0.63, 0.36, 0.85)
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(12)
-	style.set_content_margin_all(22)
+	style.set_content_margin_all(18)
 	panel.add_theme_stylebox_override("panel", style)
 	root.add_child(panel)
 
 	var outer := VBoxContainer.new()
-	outer.add_theme_constant_override("separation", 14)
+	outer.add_theme_constant_override("separation", 10)
 	panel.add_child(outer)
 
 	# header: title on the left, X on the right
@@ -124,12 +128,12 @@ func _build():
 	title_label.text = "PAUSED"
 	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title_label.add_theme_color_override("font_color", GOLD)
-	title_label.add_theme_font_size_override("font_size", 30)
+	title_label.add_theme_font_size_override("font_size", 26)
 	header.add_child(title_label)
 	var x_button := Button.new()
 	x_button.text = "X"
 	x_button.tooltip_text = "Close (Esc)"
-	x_button.custom_minimum_size = Vector2(46, 46)
+	x_button.custom_minimum_size = Vector2(40, 40)
 	x_button.pressed.connect(_on_x_pressed)
 	header.add_child(x_button)
 
@@ -143,13 +147,12 @@ func _build():
 
 func _new_page(parent: Control) -> VBoxContainer:
 	var page := VBoxContainer.new()
-	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_theme_constant_override("separation", 12)
+	page.add_theme_constant_override("separation", 10)
 	parent.add_child(page)
 	pages.append(page)
 	return page
 
-func _make_button(text: String, action: Callable, parent: Control, height: float = 54) -> Button:
+func _make_button(text: String, action: Callable, parent: Control, height: float = 46) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(0, height)
@@ -214,7 +217,7 @@ func _build_controls_page():
 		grid.add_child(kb)
 		key_buttons[action] = kb
 	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spacer.custom_minimum_size = Vector2(0, 6)
 	page_controls.add_child(spacer)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
@@ -258,7 +261,7 @@ func _build_audio_page():
 	music_value_label = _add_slider("Music", "MusicSlider", Settings.music_volume, _on_music_changed, _on_music_mute)
 	sfx_value_label = _add_slider("Sound effects", "SfxSlider", Settings.sfx_volume, _on_sfx_changed, _on_sfx_mute)
 	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spacer.custom_minimum_size = Vector2(0, 6)
 	page_audio.add_child(spacer)
 	_make_button("BACK", _go_back, page_audio, 44)
 

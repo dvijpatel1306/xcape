@@ -38,12 +38,18 @@ func _ready():
 func make_sound(sound_name, volume):
 	var p = AudioStreamPlayer2D.new()
 	p.stream = Sound.streams.get(sound_name)
-	p.volume_db = volume
+	p.set_meta("base_db", volume)
+	p.volume_db = volume + Sound.sfx_offset_db
 	p.max_distance = hear_distance
 	p.attenuation = 2.0
 	p.position = Vector2(0, 8 + length / 2.0)   # sound comes from the middle of the beam
 	add_child(p)
 	return p
+
+# laser sounds follow the sound effects volume and mute from the pause menu
+func _play_sfx(p):
+	p.volume_db = p.get_meta("base_db") + Sound.sfx_offset_db
+	p.play()
 
 func set_state(s):
 	$Emitter.play(s)
@@ -53,9 +59,9 @@ func set_state(s):
 	$Impact.visible = (s == "on")
 	if s == "on":
 		$Impact.play()
-		zap_sound.play()
+		_play_sfx(zap_sound)
 	elif s == "warn":
-		warn_sound.play()
+		_play_sfx(warn_sound)
 	$CollisionShape2D.set_deferred("disabled", s != "on")
 
 func _on_body_entered(body):
