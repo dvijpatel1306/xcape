@@ -10,6 +10,7 @@ const LEVELS = [
 ]
 const MENU = "res://scenes/main_menu.tscn"
 const GAME_OVER = "res://scenes/game_over.tscn"
+const VICTORY = "res://scenes/victory.tscn"
 const COIN_POINTS = 100
 const STARTING_LIVES = 3
 const DEATH_PENALTY = 500
@@ -95,7 +96,7 @@ func finish_level():
 		checkpoint_has_gun = has_gun
 	has_key = false
 	collected_coins.clear()
-	var next_scene = MENU
+	var next_scene = VICTORY   # after the last level you get the victory screen
 	if current_level < LEVELS.size():
 		next_scene = LEVELS[current_level]
 	get_tree().call_deferred("change_scene_to_file", next_scene)

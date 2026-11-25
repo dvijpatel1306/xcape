@@ -221,7 +221,7 @@ position = Vector2(1320, 288)
 position = Vector2(1536, 283)
 
 [node name="player" parent="." unique_id=2010645807 instance=ExtResource("player")]
-position = Vector2(48, 290)
+position = Vector2(90, 292)
 movement_energy_enabled = false
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=1974971390]

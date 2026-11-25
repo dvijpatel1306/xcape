@@ -172,6 +172,7 @@ func _start_attack():
 func receive_guard_hit():
 	if is_dead or damage_locked:
 		return
+	# guard punches and bullets take health (5 hits per life) in every level
 	health -= 1
 	if health <= 0:
 		die()

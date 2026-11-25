@@ -13,7 +13,7 @@ config_version=5
 config/name="Xcape"
 run/main_scene="res://scenes/intro.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://rnchkadjn2v7"
 
 [autoload]
 

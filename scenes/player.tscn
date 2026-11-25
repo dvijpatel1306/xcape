@@ -7,8 +7,31 @@
 [ext_resource type="Texture2D" uid="uid://c6quueerpg7xv" path="res://assets/sprites/Free 3 Cyberpunk Sprites Pixel Art/1 Biker/Biker_jump.png" id="5_fjrip"]
 [ext_resource type="Texture2D" uid="uid://101vem8g51v1" path="res://assets/sprites/Free 3 Cyberpunk Sprites Pixel Art/1 Biker/Biker_doublejump.png" id="5_smehm"]
 [ext_resource type="Texture2D" uid="uid://dwn27j8ljub58" path="res://assets/sprites/Free 3 Cyberpunk Sprites Pixel Art/1 Biker/Biker_run.png" id="6_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://b48qk5ef31vav" path="res://assets/sprites/Free 3 Cyberpunk Sprites Pixel Art/1 Biker/Biker_attack1.png" id="punch"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/Free 3 Cyberpunk Sprites Pixel Art/1 Biker/Biker_attack1.png" id="punch"]
+[sub_resource type="AtlasTexture" id="PunchFrame0"]
+atlas = ExtResource("punch")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="PunchFrame1"]
+atlas = ExtResource("punch")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="PunchFrame2"]
+atlas = ExtResource("punch")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="PunchFrame3"]
+atlas = ExtResource("punch")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="PunchFrame4"]
+atlas = ExtResource("punch")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="PunchFrame5"]
+atlas = ExtResource("punch")
+region = Rect2(240, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
 atlas = ExtResource("2_tuyoq")
@@ -110,32 +133,31 @@ region = Rect2(240, 0, 48, 48)
 atlas = ExtResource("6_ur7pv")
 region = Rect2(144, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="PunchFrame0"]
-atlas = ExtResource("punch")
-region = Rect2(0, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="PunchFrame1"]
-atlas = ExtResource("punch")
-region = Rect2(48, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="PunchFrame2"]
-atlas = ExtResource("punch")
-region = Rect2(96, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="PunchFrame3"]
-atlas = ExtResource("punch")
-region = Rect2(144, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="PunchFrame4"]
-atlas = ExtResource("punch")
-region = Rect2(192, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="PunchFrame5"]
-atlas = ExtResource("punch")
-region = Rect2(240, 0, 48, 48)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_pu3f8"]
-animations = [{"frames": [{"duration": 1.0, "texture": SubResource("PunchFrame0")}, {"duration": 1.0, "texture": SubResource("PunchFrame1")}, {"duration": 1.0, "texture": SubResource("PunchFrame2")}, {"duration": 1.0, "texture": SubResource("PunchFrame3")}, {"duration": 1.0, "texture": SubResource("PunchFrame4")}, {"duration": 1.0, "texture": SubResource("PunchFrame5")}], "loop": false, "name": &"attack", "speed": 16.0}, {
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("PunchFrame0")
+}, {
+"duration": 1.0,
+"texture": SubResource("PunchFrame1")
+}, {
+"duration": 1.0,
+"texture": SubResource("PunchFrame2")
+}, {
+"duration": 1.0,
+"texture": SubResource("PunchFrame3")
+}, {
+"duration": 1.0,
+"texture": SubResource("PunchFrame4")
+}, {
+"duration": 1.0,
+"texture": SubResource("PunchFrame5")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 16.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y4r1p")
@@ -247,9 +269,9 @@ script = ExtResource("1_g2els")
 texture_filter = 1
 scale = Vector2(1.0208334, 1)
 sprite_frames = SubResource("SpriteFrames_pu3f8")
-animation = &"jump"
+animation = &"attack"
 autoplay = "idle"
-frame = 6
+frame = 5
 frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1618255980]

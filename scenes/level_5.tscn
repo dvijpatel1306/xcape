@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bkhsf7mmqbx6s" path="res://scenes/element_hazard.tscn" id="element_hazard"]
 [ext_resource type="PackedScene" path="res://scenes/energy_display.tscn" id="energy_display"]
 [ext_resource type="PackedScene" path="res://scenes/energy_pickup.tscn" id="energy_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/security_guard.tscn" id="guard"]
 [ext_resource type="PackedScene" uid="uid://dy2oa7gf52yyu" path="res://scenes/key.tscn" id="key"]
 [ext_resource type="PackedScene" uid="uid://dk8uydvnstrcf" path="res://scenes/laser.tscn" id="laser"]
 [ext_resource type="PackedScene" path="res://scenes/lives_display.tscn" id="lives_display"]
@@ -305,13 +306,13 @@ off_time = 1.6
 start_delay = 0.5
 
 [node name="Laser4" parent="Hazards" unique_id=1959358577 instance=ExtResource("laser")]
-position = Vector2(1904, 102)
+position = Vector2(1879, 104)
 warn_time = 0.7
 off_time = 1.6
 start_delay = 1.5
 
 [node name="Spikes1" parent="Hazards" unique_id=480989000 instance=ExtResource("spikes")]
-position = Vector2(1980, 200)
+position = Vector2(1952, 196)
 
 [node name="FireVent1" parent="Hazards" unique_id=1573810317 instance=ExtResource("element_hazard")]
 position = Vector2(368, 237)
@@ -377,9 +378,6 @@ position = Vector2(368, 208)
 [node name="Money3" parent="Pickups" unique_id=1346353786 instance=ExtResource("money")]
 position = Vector2(504, 208)
 
-[node name="Money4" parent="Pickups" unique_id=676251559 instance=ExtResource("money")]
-position = Vector2(632, 208)
-
 [node name="Money5" parent="Pickups" unique_id=2053314833 instance=ExtResource("money")]
 position = Vector2(1008, 208)
 
@@ -390,19 +388,29 @@ position = Vector2(1384, 176)
 position = Vector2(1560, 144)
 
 [node name="Money8" parent="Pickups" unique_id=1017869264 instance=ExtResource("money")]
-position = Vector2(1712, 176)
+position = Vector2(1697, 184)
 
 [node name="Money9" parent="Pickups" unique_id=96907240 instance=ExtResource("money")]
 position = Vector2(1952, 160)
 
 [node name="EnergyPickup4" parent="Pickups" unique_id=1373531140 instance=ExtResource("energy_pickup")]
-position = Vector2(1024, 212)
+position = Vector2(983, 215)
 
 [node name="Exitdoor" parent="." unique_id=386021871 instance=ExtResource("door")]
-position = Vector2(2056, 171)
+position = Vector2(2084, 169)
+
+[node name="SecurityGuardMiddle" parent="." unique_id=1615678040 instance=ExtResource("guard")]
+position = Vector2(1020, 211)
+patrol_distance = 30.0
+has_gun = true
+
+[node name="SecurityGuardExit" parent="." unique_id=433960647 instance=ExtResource("guard")]
+position = Vector2(2039, 181)
+patrol_distance = 20.0
+has_gun = true
 
 [node name="player" parent="." unique_id=1068467545 instance=ExtResource("player")]
-position = Vector2(48, 290)
+position = Vector2(46, 293)
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=540421925]
 position = Vector2(40, -60)

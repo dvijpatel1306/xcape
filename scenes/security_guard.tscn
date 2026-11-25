@@ -12,6 +12,8 @@
 
 [ext_resource type="Texture2D" path="res://assets/sprites/Free 3 Cyberpunk Sprites Pixel Art/3 Cyborg/Cyborg_death.png" id="death"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/Free 3 Cyberpunk Sprites Pixel Art/3 Cyborg/Cyborg_attack3.png" id="shoot"]
+
 [sub_resource type="AtlasTexture" id="idle0"]
 atlas = ExtResource("idle")
 region = Rect2(0, 0, 48, 48)
@@ -108,12 +110,46 @@ region = Rect2(192, 0, 48, 48)
 atlas = ExtResource("death")
 region = Rect2(240, 0, 48, 48)
 
+[sub_resource type="AtlasTexture" id="shoot0"]
+atlas = ExtResource("shoot")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="shoot1"]
+atlas = ExtResource("shoot")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="shoot2"]
+atlas = ExtResource("shoot")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="shoot3"]
+atlas = ExtResource("shoot")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="shoot4"]
+atlas = ExtResource("shoot")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="shoot5"]
+atlas = ExtResource("shoot")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="shoot6"]
+atlas = ExtResource("shoot")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="shoot7"]
+atlas = ExtResource("shoot")
+region = Rect2(336, 0, 48, 48)
+
 [sub_resource type="SpriteFrames" id="frames"]
 animations = [{"frames": [{"duration": 1.0, "texture": SubResource("idle0")}, {"duration": 1.0, "texture": SubResource("idle1")}, {"duration": 1.0, "texture": SubResource("idle2")}, {"duration": 1.0, "texture": SubResource("idle3")}], "loop": true, "name": &"idle", "speed": 6.0},
 {"frames": [{"duration": 1.0, "texture": SubResource("run0")}, {"duration": 1.0, "texture": SubResource("run1")}, {"duration": 1.0, "texture": SubResource("run2")}, {"duration": 1.0, "texture": SubResource("run3")}, {"duration": 1.0, "texture": SubResource("run4")}, {"duration": 1.0, "texture": SubResource("run5")}], "loop": true, "name": &"run", "speed": 10.0},
 {"frames": [{"duration": 1.0, "texture": SubResource("attack0")}, {"duration": 1.0, "texture": SubResource("attack1")}, {"duration": 1.0, "texture": SubResource("attack2")}, {"duration": 1.0, "texture": SubResource("attack3")}, {"duration": 1.0, "texture": SubResource("attack4")}, {"duration": 1.0, "texture": SubResource("attack5")}], "loop": false, "name": &"attack", "speed": 20.0},
 {"frames": [{"duration": 1.0, "texture": SubResource("hurt0")}, {"duration": 1.0, "texture": SubResource("hurt1")}], "loop": false, "name": &"hurt", "speed": 10.0},
-{"frames": [{"duration": 1.0, "texture": SubResource("death0")}, {"duration": 1.0, "texture": SubResource("death1")}, {"duration": 1.0, "texture": SubResource("death2")}, {"duration": 1.0, "texture": SubResource("death3")}, {"duration": 1.0, "texture": SubResource("death4")}, {"duration": 1.0, "texture": SubResource("death5")}], "loop": false, "name": &"death", "speed": 8.0}]
+{"frames": [{"duration": 1.0, "texture": SubResource("death0")}, {"duration": 1.0, "texture": SubResource("death1")}, {"duration": 1.0, "texture": SubResource("death2")}, {"duration": 1.0, "texture": SubResource("death3")}, {"duration": 1.0, "texture": SubResource("death4")}, {"duration": 1.0, "texture": SubResource("death5")}], "loop": false, "name": &"death", "speed": 8.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("shoot0")}, {"duration": 1.0, "texture": SubResource("shoot1")}, {"duration": 1.0, "texture": SubResource("shoot2")}, {"duration": 1.0, "texture": SubResource("shoot3")}, {"duration": 1.0, "texture": SubResource("shoot4")}, {"duration": 1.0, "texture": SubResource("shoot5")}, {"duration": 1.0, "texture": SubResource("shoot6")}, {"duration": 1.0, "texture": SubResource("shoot7")}], "loop": false, "name": &"shoot", "speed": 9.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("shoot3")}], "loop": true, "name": &"aim", "speed": 5.0}]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(16, 32)
