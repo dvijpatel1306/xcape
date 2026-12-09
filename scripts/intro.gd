@@ -569,6 +569,14 @@ func _process(delta):
 	time_alive += delta
 	# cool night light breathing
 	warm_light.color.a = 0.04 + 0.03 * sin(time_alive * 0.9)
+	# keep the logo centred even if the window or browser changes size after start
+	var vp_now: Vector2 = get_viewport_rect().size
+	logo.position.x = (vp_now.x - logo.size.x) / 2.0
+	glow.position.x = logo.position.x - (glow.size.x - logo.size.x) / 2.0
+	logo_rest_y = vp_now.y * 0.16
+	if not logo_landed:
+		logo.position.y = logo_rest_y
+		glow.position.y = logo_rest_y - glow_pad_y
 	if logo_landed:
 		# logo floats gently, glow pulses
 		var bob: float = sin(time_alive * 1.6) * 5.0
