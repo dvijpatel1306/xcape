@@ -23,15 +23,24 @@ func _ready():
 	set_state("off")
 	if start_delay > 0:
 		await get_tree().create_timer(start_delay).timeout
-	while true:
+		if not is_inside_tree():
+			return
+	# the loop stops as soon as the laser leaves the scene (level change, restart)
+	while is_inside_tree():
 		set_state("warn")
 		await get_tree().create_timer(warn_time).timeout
+		if not is_inside_tree():
+			return
 		set_state("on")
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
 		# catch anyone standing in the beam when it fires
 		for b in get_overlapping_bodies():
 			_on_body_entered(b)
 		await get_tree().create_timer(on_time).timeout
+		if not is_inside_tree():
+			return
 		set_state("off")
 		await get_tree().create_timer(off_time).timeout
 

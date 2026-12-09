@@ -178,10 +178,10 @@ func receive_guard_hit():
 		die()
 		return
 	damage_locked = true
-	hurt_time = 0.25
-	attack_id += 1
-	is_attacking = false
-	anim.play("damage")
+	# no stun: you can keep punching while getting hit, you just flash red
+	if not is_attacking:
+		anim.play("damage")
+		hurt_time = 0.1
 	anim.modulate = Color("ff8b7b")
 	await get_tree().create_timer(0.65).timeout
 	damage_locked = false
